@@ -21,6 +21,20 @@ All notable changes to this project will be documented in this file.
 - Persistent goal storage
 - Full CLI functionality with data backend
 
+## [0.2.0] - 2026-03-13
+
+### Added
+- Full planning module with HTN, PDDL, and GOAP support
+- **HTN Planning**: Hierarchical Task Network planner (SHOP/PyHOP-style)
+- **PDDL Support**: Planning Domain Definition Language parsing and generation
+- **GOAP Planning**: Goal-Oriented Action Planning
+- Core planning classes: Domain, Action, Task, Method, Precondition, Effect
+- Plan execution and validation
+- State management: WorldState, StateDelta
+- Executor with execution results tracking
+- Example robot navigation domain
+- PDDL file generation (domain.pddl, problem.pddl)
+
 ---
 
 *Format based on Keep a Changelog*
