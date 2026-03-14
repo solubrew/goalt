@@ -1,0 +1,51 @@
+# Goal: Increase Sales by 50%
+# This goal WILL SUCCEED - current value (75) exceeds threshold (40)
+
+name: "Increase Q1 Sales"
+description: "Achieve 50% growth in Q1 sales compared to Q4 baseline"
+target_value: 150000.0
+unit: "dollars"
+
+status: "active"
+
+rules:
+  - type: "threshold"
+    condition: "gte"
+    value: 40000.0
+    message: "Must achieve at least $40,000 in sales"
+  - type: "threshold"
+    condition: "gte"
+    value: 75.0
+    message: "Must achieve at least 75% of target (pass threshold)"
+  - type: "deadline"
+    date: "2026-12-31"
+    message: "Goal must be achieved by end of Q1 2026"
+
+measurements:
+  - name: "q1_sales_jan"
+    value: 25000.0
+    unit: "dollars"
+    timestamp: "2026-01-31T00:00:00"
+    metadata:
+      source: "sales_system"
+      notes: "January sales figure"
+  - name: "q1_sales_feb"
+    value: 25000.0
+    unit: "dollars"
+    timestamp: "2026-02-28T00:00:00"
+    metadata:
+      source: "sales_system"
+      notes: "February sales figure"
+  - name: "q1_sales_mar"
+    value: 75000.0
+    unit: "dollars"
+    timestamp: "2026-03-14T00:00:00"
+    metadata:
+      source: "sales_system"
+      notes: "March sales figure (current)"
+
+created_at: "2026-01-01T00:00:00"
+
+evaluation:
+  logic: "and"
+  pass_if_no_measurements: false

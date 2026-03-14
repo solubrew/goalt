@@ -1,17 +1,11 @@
 name: goalt
-version: 0.1.0
+version: "0.1.0"
+description: Goal-Oriented Action Planning library
 
-[tool.goalt]
-planning_backend = "auto"
+planning:
+  max_depth: 100
+  timeout: 30
 
-[tool.goalt.planners]
-default = "goap"
-fallback = ["htn", "pddl"]
-
-[tool.goalt.executor]
-max_steps = 1000
-timeout = 30
-
-[tool.goalt.logging]
-level = "INFO"
-format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+executor:
+  max_iterations: 1000
+  debug: false

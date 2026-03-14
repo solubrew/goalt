@@ -1,0 +1,29 @@
+# Goal: Complete All AXN Tasks On Time
+# Expected: PASS (all tasks have due_date in future or status is in_progress)
+
+name: "AXN Task Completion - All Tasks"
+description: "Complete all active AXN tasks by their due dates"
+source:
+  type: "axn"
+  base_path: "~/.orin/workspace/axn/tasks"
+  metric: "completion_rate"
+  scoring:
+    overdue_penalty: 0.5
+    in_progress_weight: 0.5
+
+target_value: 100
+target_type: "threshold"
+
+rules:
+  - name: "all_tasks_complete"
+    condition: "completion_rate >= 100"
+    weight: 1.0
+
+window:
+  type: "snapshot"
+  start_date: "2026-01-01"
+  end_date: "2026-12-31"
+
+success:
+  message: "All AXN tasks completed on time!"
+  on_success: "celebrate"

@@ -1,4 +1,5 @@
 name: CI
+
 on:
   push:
     branches: [main, orin-ws]
@@ -8,20 +9,30 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - run: pip install -e ".[dev]"
-      - run: pytest tests/ -v
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install ruff pylint
-      - run: ruff check .
-      - run: pylint goalt/
+          python-version: '3.10'
+          
+      - name: Install dependencies
+        run: |
+          pip install -e .
+          pip install pytest pytest-cov
+          
+      - name: Run tests
+        run: pytest tests/ -v
+        
+      - name: Run type check
+        run: |
+          pip install pyright
+          pyright goalt/
+          
+      - name: Run security checks
+        run: |
+          pip install bandit ruff
+          bandit -r goalt/
+          ruff check goalt/

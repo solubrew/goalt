@@ -1,0 +1,33 @@
+# AXN Business Tasks - Success Example (Low Threshold)
+# This goal will PASS - tasks are in progress, deadline not passed, threshold is achievable
+
+name: "Business Stream Task Progress"
+description: |
+  Track completion of AXN tasks in the 'business' project stream.
+  Using a low threshold to demonstrate a passing goal.
+
+target_value: 10
+unit: "percent"
+
+source:
+  type: "axn"
+  base_path: "/home/solubrew/.orin/workspace/axn/tasks"
+  metric: "completion_rate"
+  filters:
+    project: "business"
+  scoring:
+    overdue_penalty: 0.5
+    in_progress_weight: 0.5
+
+rules:
+  - type: "threshold"
+    condition: "gte"
+    value: 5
+    message: "At least 5% completion rate"
+
+  - type: "deadline"
+    date: "2026-03-20"
+    message: "Goal deadline not passed"
+
+evaluation_logic: "and"
+pass_if_no_measurements: false

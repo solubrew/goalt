@@ -1,0 +1,30 @@
+# Goal: AXN Tasks in goalt stream - Expected to FAIL
+# No tasks exist in the goalt project yet
+
+name: "GoaLT Project Tasks - Fail Case"
+description: "Track completion of GoaLT project tasks from AXN system"
+target_value: 3.0
+unit: "tasks"
+
+status: "active"
+
+rules:
+  - type: "threshold"
+    condition: "gte"
+    value: 2.0
+    message: "Must complete at least 2 tasks"
+
+# Read directly from AXN task files - filtering for goalt project
+source:
+  type: "axn"
+  metric: "completed_count"
+  filters:
+    project: "goalt"
+
+measurements: []
+
+created_at: "2026-03-14T00:00:00"
+
+evaluation:
+  logic: "and"
+  pass_if_no_measurements: false

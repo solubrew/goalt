@@ -1,4 +1,4 @@
-"""GoaLT CLI Entry Point."""
+"""CLI entry point for GoaLT."""
 
 from goalt.cli import main
 

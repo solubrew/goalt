@@ -40,6 +40,9 @@ class GoalDefinition:
     rules: list[dict] = field(default_factory=list)
     measurements: list[Measurement] = field(default_factory=list)
     created_at: datetime = field(default_factory=datetime.now)
+    source: Any = field(default_factory=lambda: None)  # Measurement source (e.g., AXN)
+    evaluation_logic: str = "and"  # How to combine rules: "and" or "or"
+    pass_if_no_measurements: bool = False  # Pass if no measurements exist
     
     def add_measurement(self, measurement: Measurement) -> None:
         """Add a measurement to this goal definition."""
@@ -47,9 +50,28 @@ class GoalDefinition:
     
     def get_latest_value(self) -> float | None:
         """Get the most recent measurement value."""
+        # If there's a source, get value from it
+        if self.source:
+            try:
+                return self.source.get_value()
+            except Exception:
+                pass
+        
+        # Otherwise use manual measurements
         if not self.measurements:
             return None
         return self.measurements[-1].value
+    
+    def get_measurements(self) -> list[Measurement]:
+        """Get all measurements, including from source if available."""
+        # If there's a source, try to get measurements from it
+        if self.source:
+            try:
+                return self.source.get_measurements()
+            except Exception:
+                pass
+        
+        return self.measurements
     
     def get_progress(self) -> float:
         """Calculate progress as a percentage (0-100)."""

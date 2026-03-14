@@ -54,6 +54,10 @@ target-version = "py312"
 known-first-party = ["goalt"]
 force-single-line = false
 
+[tool.isort]
+profile = "ruff"
+known_first_party = ["goalt"]
+
 [tool.mypy]
 python_version = "3.12"
 warn_return_any = true

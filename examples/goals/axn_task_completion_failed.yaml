@@ -1,0 +1,32 @@
+# AXN Task Goal - Failed Example
+# This goal will FAIL because tasks are overdue and not complete
+
+name: "AXN Overdue Task Goal"
+description: |
+  Goal to demonstrate failure when tasks are overdue.
+  Uses a deadline that has already passed.
+
+target_value: 100
+unit: "percent"
+
+source:
+  type: "axn"
+  base_path: "~/.orin/workspace/axn/tasks"
+  metric: "completion_rate"
+  filters: {}
+  scoring:
+    overdue_penalty: 0.5
+    in_progress_weight: 0.25  # Lower weight for in-progress
+
+rules:
+  - type: "threshold"
+    condition: "gte"
+    value: 100
+    message: "100% completion required"
+
+  - type: "deadline"
+    date: "2026-03-10"
+    message: "All tasks must be complete by March 10, 2026"
+
+evaluation_logic: "and"
+pass_if_no_measurements: false

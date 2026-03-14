@@ -1,0 +1,51 @@
+# Goal: User Acquisition - WILL FAIL
+# Current value (1500) is below threshold (5000) AND deadline has passed
+
+name: "User Acquisition Q1"
+description: "Acquire 5000 new users during Q1 2026"
+target_value: 5000.0
+unit: "users"
+
+status: "active"
+
+rules:
+  - type: "threshold"
+    condition: "gte"
+    value: 5000.0
+    message: "Must acquire at least 5000 new users"
+  - type: "threshold"
+    condition: "gte"
+    value: 80.0
+    message: "Must achieve at least 80% of target"
+  - type: "deadline"
+    date: "2026-03-01T00:00:00"
+    message: "Goal deadline was March 1, 2026"
+
+measurements:
+  - name: "users_jan"
+    value: 500.0
+    unit: "users"
+    timestamp: "2026-01-31T00:00:00"
+    metadata:
+      source: "analytics"
+      notes: "January new users"
+  - name: "users_feb"
+    value: 500.0
+    unit: "users"
+    timestamp: "2026-02-28T00:00:00"
+    metadata:
+      source: "analytics"
+      notes: "February new users"
+  - name: "users_mar"
+    value: 500.0
+    unit: "users"
+    timestamp: "2026-03-10T00:00:00"
+    metadata:
+      source: "analytics"
+      notes: "March new users (current)"
+
+created_at: "2026-01-01T00:00:00"
+
+evaluation:
+  logic: "and"
+  pass_if_no_measurements: false

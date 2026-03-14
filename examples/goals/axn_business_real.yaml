@@ -1,0 +1,33 @@
+# AXN Business Tasks Goal - Real Data Example
+# This goal tracks the business stream tasks from AXN
+
+name: "Business Stream Task Completion"
+description: |
+  Track completion of AXN tasks in the 'business' project stream.
+  Uses real task files from ~/.orin/workspace/axn/tasks
+
+target_value: 100
+unit: "percent"
+
+source:
+  type: "axn"
+  base_path: "/home/solubrew/.orin/workspace/axn/tasks"
+  metric: "completion_rate"
+  filters:
+    project: "business"
+  scoring:
+    overdue_penalty: 0.5
+    in_progress_weight: 0.5
+
+rules:
+  - type: "threshold"
+    condition: "gte"
+    value: 75
+    message: "At least 75% completion rate"
+
+  - type: "deadline"
+    date: "2026-03-20"
+    message: "Goal deadline not passed"
+
+evaluation_logic: "and"
+pass_if_no_measurements: false

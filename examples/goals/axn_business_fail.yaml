@@ -1,0 +1,33 @@
+# AXN Business Tasks - Failed Example (High Threshold + Overdue)
+# This goal will FAIL - tasks are in progress but deadline has passed
+
+name: "Business Stream Task Completion Required"
+description: |
+  Track completion of AXN tasks in the 'business' project stream.
+  This goal FAILS because tasks are not complete and deadline has passed.
+
+target_value: 100
+unit: "percent"
+
+source:
+  type: "axn"
+  base_path: "/home/solubrew/.orin/workspace/axn/tasks"
+  metric: "completion_rate"
+  filters:
+    project: "business"
+  scoring:
+    overdue_penalty: 0.5
+    in_progress_weight: 0.5
+
+rules:
+  - type: "threshold"
+    condition: "gte"
+    value: 100
+    message: "100% completion required"
+
+  - type: "deadline"
+    date: "2026-03-10"
+    message: "Goal deadline not passed"
+
+evaluation_logic: "and"
+pass_if_no_measurements: false

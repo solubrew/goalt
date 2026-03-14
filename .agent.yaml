@@ -1,8 +1,12 @@
 name: goalt
-description: Generic Goal-Oriented Planning (GOAP) and Hierarchical Task Network (HTN) AI planning engine
-agent: orin
+description: Goal-Oriented Action Planning (GOAP) and Hierarchical Task Network (HTN) planning library
+author: Solubrew
 version: 0.1.0
-stream: ai
-dependencies: []
-entry_points:
-  cli: goalt.cli:main
+repository: https://github.com/solubrew/goalt
+license: MIT
+python_version: "3.10"
+dependencies:
+  - click
+  - pyyaml
+  - networkx
+  - dataclasses

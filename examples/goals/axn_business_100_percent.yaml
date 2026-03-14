@@ -1,0 +1,34 @@
+# Goal: Complete All AXN Tasks for Business Stream
+# This goal tracks task completion via AXN
+
+name: "Complete Business Stream Tasks"
+description: "Complete all in-progress tasks in the Business stream"
+target_value: 100.0
+unit: "percent"
+
+status: "active"
+
+rules:
+  - type: "threshold"
+    condition: "gte"
+    value: 100.0
+    message: "Must achieve 100% task completion"
+  - type: "deadline"
+    date: "2026-03-20"
+    message: "All tasks must be completed by March 20, 2026"
+
+# Use AXN as the measurement source
+source:
+  type: "axn"
+  metric: "completion_rate"
+  filters:
+    stream: "business"
+
+# No manual measurements - fully automated from AXN
+measurements: []
+
+created_at: "2026-03-14T00:00:00"
+
+evaluation:
+  logic: "and"
+  pass_if_no_measurements: false
