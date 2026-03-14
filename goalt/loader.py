@@ -5,6 +5,7 @@ Loads goal definitions from YAML files and converts them to Goal objects.
 Supports both manual measurements and automated sources like AXN.
 """
 
+import logging
 import yaml
 from dataclasses import asdict
 from datetime import datetime
@@ -13,6 +14,9 @@ from typing import Any
 
 from goalt.core import Goal, GoalDefinition, GoalStatus, Measurement
 from goalt.sources import AXNSource, create_axn_source
+
+# Configure logging
+logger = logging.getLogger(__name__)
 
 
 class GoalLoadError(Exception):
@@ -144,14 +148,14 @@ def load_goals_from_directory(dir_path: str | Path) -> list[Goal]:
             goal = load_goal_from_yaml(yaml_file)
             goals.append(goal)
         except GoalLoadError as e:
-            print(f"Warning: Failed to load {yaml_file}: {e}")
+            logger.warning(f"Warning: Failed to load {yaml_file}: {e}")
     
     for yml_file in path.glob('*.yml'):
         try:
             goal = load_goal_from_yaml(yml_file)
             goals.append(goal)
         except GoalLoadError as e:
-            print(f"Warning: Failed to load {yml_file}: {e}")
+            logger.warning(f"Warning: Failed to load {yml_file}: {e}")
     
     return goals
 

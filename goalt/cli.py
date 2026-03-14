@@ -91,6 +91,80 @@ def create(name: str, description: str, target: float, unit: str):
     click.echo(f"  Created: {datetime.now().isoformat()}")
 
 
+# === Loader Module Commands ===
+@main.group()
+def loader():
+    """Loader module commands."""
+    pass
+
+
+@loader.command()
+@click.argument("path", type=click.Path(exists=True))
+def load(path: str):
+    """Load goals from a YAML file or directory."""
+    from goalt.loader import load_goal_from_yaml, load_goals_from_directory
+    from pathlib import Path
+    
+    p = Path(path)
+    if p.is_dir():
+        goals = load_goals_from_directory(p)
+        click.echo(f"Loaded {len(goals)} goals from {path}")
+    else:
+        goal = load_goal_from_yaml(p)
+        click.echo(f"Loaded goal: {goal.definition.name}")
+
+
+# === Sources Module Commands ===
+@main.group()
+def sources():
+    """Sources module commands."""
+    pass
+
+
+@sources.command()
+def list():
+    """List available data sources."""
+    from goalt.sources import MEASUREMENT_SOURCES
+    click.echo("Available sources:")
+    for src in MEASUREMENT_SOURCES.keys():
+        click.echo(f"  - {src}")
+
+
+@sources.command()
+@click.argument("source_type")
+def info(source_type: str):
+    """Show information about a data source."""
+    from goalt.sources import MEASUREMENT_SOURCES
+    
+    if source_type in MEASUREMENT_SOURCES:
+        click.echo(f"Source: {source_type}")
+        if source_type == "axn":
+            click.echo("  - Reads AXN task files from workspace")
+            click.echo("  - Metrics: completion_rate, completed_count, total_count")
+    else:
+        click.echo(f"Unknown source: {source_type}")
+
+
+# === Evaluator Module Commands ===
+@main.group()
+def evaluator():
+    """Evaluator module commands."""
+    pass
+
+
+@evaluator.command()
+@click.argument("goal_path", type=click.Path(exists=True))
+def eval(goal_path: str):
+    """Evaluate a goal and generate a report."""
+    from goalt.loader import load_goal_from_yaml
+    from goalt.evaluator import generate_report
+    
+    goal = load_goal_from_yaml(goal_path)
+    report = generate_report([goal])
+    
+    click.echo(report.to_markdown())
+
+
 @main.command("measure")
 @click.argument("goal_name")
 @click.option("--value", "-v", type=float, required=True, help="Measurement value")

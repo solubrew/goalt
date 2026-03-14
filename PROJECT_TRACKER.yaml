@@ -1,12 +1,15 @@
 agent: orin
 analysis:
   counts:
-    directories: 18
+    directories: 25
     file_sizes:
       goalt/__init__.py: 1521
       goalt/__main__.py: 100
       goalt/cli.py: 2926
-      goalt/core.py: 2731
+      goalt/core.py: 3589
+      goalt/evaluator.py: 11904
+      goalt/examples/run_evaluation.py: 2117
+      goalt/loader.py: 5920
       goalt/planners/__init__.py: 464
       goalt/planning/__init__.py: 925
       goalt/planning/domain.py: 4249
@@ -16,6 +19,8 @@ analysis:
       goalt/planning/pddl.py: 13091
       goalt/planning/planner.py: 4017
       goalt/planning/state.py: 4260
+      goalt/sources/__init__.py: 212
+      goalt/sources/axn_source.py: 9991
       tests/e2e/test_e2e.py: 1770
       tests/integration/test_integration.py: 985
       tests/unit/test_core.py: 5649
@@ -25,16 +30,17 @@ analysis:
       tests/unit/test_htn.py: 5426
       tests/unit/test_pddl.py: 6876
     files_by_type:
-      (no extension): 12
+      (no extension): 13
       .TAG: 2
       .iml: 1
       .ini: 1
-      .md: 11
-      .py: 21
+      .json: 1
+      .md: 13
+      .py: 26
       .toml: 1
       .txt: 5
       .xml: 4
-      .yaml: 3
+      .yaml: 19
       .yml: 1
     per_file:
       goalt/__init__.py:
@@ -57,10 +63,28 @@ analysis:
         word_count: 286
       goalt/core.py:
         class_count: 4
-        file_size: 2731
+        file_size: 3589
         function_count: 0
         import_count: 4
-        word_count: 273
+        word_count: 360
+      goalt/evaluator.py:
+        class_count: 5
+        file_size: 11904
+        function_count: 1
+        import_count: 6
+        word_count: 978
+      goalt/examples/run_evaluation.py:
+        class_count: 0
+        file_size: 2117
+        function_count: 1
+        import_count: 4
+        word_count: 203
+      goalt/loader.py:
+        class_count: 1
+        file_size: 5920
+        function_count: 3
+        import_count: 7
+        word_count: 597
       goalt/planners/__init__.py:
         class_count: 0
         file_size: 464
@@ -115,6 +139,18 @@ analysis:
         function_count: 0
         import_count: 2
         word_count: 419
+      goalt/sources/__init__.py:
+        class_count: 0
+        file_size: 212
+        function_count: 0
+        import_count: 1
+        word_count: 24
+      goalt/sources/axn_source.py:
+        class_count: 1
+        file_size: 9991
+        function_count: 1
+        import_count: 5
+        word_count: 821
       tests/e2e/test_e2e.py:
         class_count: 1
         file_size: 1770
@@ -163,7 +199,7 @@ analysis:
         function_count: 0
         import_count: 3
         word_count: 523
-audit_date: '1773506761.182666'
+audit_date: '1773508179.2352676'
 dimensions:
   agent_awareness:
     details:
@@ -173,11 +209,17 @@ dimensions:
     status: fail
   changelog_tracking:
     details:
-      issues: []
-      score: 80
-      status: pass
-    score: 80
-    status: pass
+      issues:
+      - fix: Add entries to CHANGES.md for recent changes
+        rule: 'Low changelog coverage: 60%'
+        severity: high
+        unmatched_commits:
+        - '92b5eed feat: Add AXN task goal evaluation system'
+        - 'c06716c Compliance: Fix 8 failing dimensions'
+      score: 60
+      status: partial
+    score: 60
+    status: partial
   ci_cd_config:
     details:
       ci_cd_found:
@@ -225,7 +267,7 @@ dimensions:
     status: pass
   dependency_strategy:
     details:
-      external_imports: 69
+      external_imports: 83
       info: 'Hint: 68 GitVein projects available but not used: PyQt5Pandas, apig,
         asolutionfor, axn, basicbot...'
       internal_import_details:
@@ -259,13 +301,13 @@ dimensions:
       - file: goalt/planning/__init__.py
         module: goalt.planning.domain
         project: goalt
-      internal_imports: 36
+      internal_imports: 40
       internal_projects_used:
       - goalt
-      leverage_score: 34.29
+      leverage_score: 32.52
       score: 100
       status: pass
-      total_imports: 105
+      total_imports: 123
     score: 100
     status: pass
   documentation:
@@ -290,12 +332,15 @@ dimensions:
   error_handling:
     details:
       bare_excepts: 0
-      generic_excepts: 0
-      issues: []
-      proper_try_except: 1
-      score: 100
+      generic_excepts: 2
+      issues:
+      - fix: Use specific exception types instead of Exception
+        rule: 'Generic Exception excepts found: 2'
+        severity: medium
+      proper_try_except: 4
+      score: 90
       status: pass
-    score: 100
+    score: 90
     status: pass
   file_sizes:
     details:
@@ -337,7 +382,7 @@ dimensions:
       issues: []
       score: 100
       status: pass
-      total_lambdas: 1
+      total_lambdas: 2
     score: 100
     status: pass
   license_dependencies:
@@ -382,14 +427,16 @@ dimensions:
     status: pass
   logging:
     details:
-      print_files: []
-      print_statements: 0
-      score: 100
-      status: pass
+      print_files:
+      - goalt/examples/run_evaluation.py
+      - goalt/loader.py
+      print_statements: 26
+      score: 75
+      status: partial
       uses_logging: true
       uses_logma: false
-    score: 100
-    status: pass
+    score: 75
+    status: partial
   mkdocs_mkdocstrings:
     details:
       docs_directory: true
@@ -415,27 +462,59 @@ dimensions:
       - planning
       - status
       context:
-        actual: 4/4 modules have CLI commands (100%)
+        actual: 4/7 modules have CLI commands (57%)
         description: Ensures every module has a corresponding CLI command for accessibility
         dimension: module_cli_coverage
         expected: All modules should have CLI commands (100% coverage at 80% threshold)
-        fix_guidance: ''
+        fix_guidance: 'Add CLI commands for: evaluator, loader, sources. Map each
+          module to a CLI command in cli.py using subparsers.add_parser(''sources'').'
         what_it_tests: Whether each Python module in the package has a matching CLI
           command entry point
-        why_partial_or_fail: ''
+        why_partial_or_fail: 'Modules missing CLI commands: evaluator, loader, sources.
+          Available CLI commands found: cli, core, create, info, list, list-goals,
+          measure, planners, planning, status. Each module should have either: (1)
+          a matching @cli.command()/@app.command() decorator, (2) a subparsers.add_parser()
+          call matching the module name, or (3) a cmd_XXX function in cli.py that
+          maps to the module.'
       covered_modules: 4
-      issues: []
+      issues:
+      - available_cli_commands:
+        - cli
+        - planners
+        - planning
+        - list-goals
+        - measure
+        - status
+        - create
+        - list
+        - info
+        - core
+        covered_modules:
+        - cli
+        - planners
+        - planning
+        - core
+        fix: 'Add CLI commands for: sources, loader, evaluator'
+        rule: 'CLI coverage: 4/7 modules'
+        severity: medium
+        uncovered_modules:
+        - sources
+        - loader
+        - evaluator
       module_list:
       - cli
       - core
+      - evaluator
+      - loader
       - planners
       - planning
-      score: 100
-      status: pass
-      total_modules: 4
-      uncovered_modules: 0
-    score: 100
-    status: pass
+      - sources
+      score: 57
+      status: partial
+      total_modules: 7
+      uncovered_modules: 3
+    score: 57
+    status: partial
   readme_quality:
     details:
       issues: []
@@ -457,10 +536,10 @@ dimensions:
       details:
         coverage_pct: 0.0
         files_checked: 0
-        total_python_files: 21
+        total_python_files: 26
       issues:
       - fix: Ensure Bandit scans at least 35% of Python files
-        rule: 'Bandit coverage too low: 0/21 files (0.0%)'
+        rule: 'Bandit coverage too low: 0/26 files (0.0%)'
         severity: critical
       score: 0
       status: fail
@@ -479,6 +558,7 @@ dimensions:
       missing_files: []
       present_dirs:
       - goalt.egg-info
+      - examples
       - goalt
       - docs
       - tests
@@ -518,16 +598,16 @@ dimensions:
     status: pass
   type_annotations:
     details:
-      annotated_functions: 87
-      annotation_percentage: 38.8
+      annotated_functions: 117
+      annotation_percentage: 45.5
       issues:
       - fix: Add type hints to function signatures and return types
-        rule: 'Type annotation coverage: 38.8%'
+        rule: 'Type annotation coverage: 45.5%'
         severity: medium
-      score: 40
+      score: 60
       status: partial
-      total_functions: 224
-    score: 40
+      total_functions: 257
+    score: 60
     status: partial
   type_check_pyright:
     details:
@@ -541,14 +621,14 @@ dimensions:
       issues: []
       score: 100
       status: pass
-      total_functions: 224
+      total_functions: 257
       wrapper_count: 0
     score: 100
     status: pass
-overall_score: 80.3
+overall_score: 78.16
 project: goalt
 summary:
   failing: 2
   gitvein_projects_available: 69
-  passing: 24
+  passing: 21
   total_dimensions: 30
