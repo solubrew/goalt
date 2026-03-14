@@ -1,0 +1,17 @@
+name: goalt
+version: 0.1.0
+
+[tool.goalt]
+planning_backend = "auto"
+
+[tool.goalt.planners]
+default = "goap"
+fallback = ["htn", "pddl"]
+
+[tool.goalt.executor]
+max_steps = 1000
+timeout = 30
+
+[tool.goalt.logging]
+level = "INFO"
+format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

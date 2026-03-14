@@ -6,6 +6,7 @@ and effects, and planning finds a sequence to reach a desired state.
 Popular in game AI and robotics.
 """
 
+import logging
 from dataclasses import dataclass, field
 from typing import Any, Callable
 from heapq import heappush, heappop
@@ -14,6 +15,8 @@ from copy import deepcopy
 from goalt.planning.domain import Action, Precondition, Effect, Domain
 from goalt.planning.state import WorldState
 from goalt.planning.planner import Planner, Plan, PlanStep, PlanStatus
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -232,7 +235,7 @@ class GOAPPlanner(Planner):
                         heappush(open_set, (f, counter, new_key, new_state, new_path))
         
         if debug:
-            print(f"GOAP: No plan found after {max_iterations} iterations")
+            logger.debug(f"GOAP: No plan found after {max_iterations} iterations")
         return None
     
     def _state_key(self, state: dict[str, dict]) -> str:

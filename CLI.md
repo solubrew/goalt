@@ -6,6 +6,48 @@
 pip install goalt
 ```
 
+## Usage
+
+```bash
+# Create a new goal
+goalt create "Run Marathon" -d "Complete a marathon" -t 42.195 -u "km"
+
+# Record measurements
+goalt measure "Run Marathon" -v 10.0 -u "km"
+
+# Check status
+goalt status "Run Marathon"
+
+# List all goals
+goalt list-goals
+```
+
+## Examples
+
+### Creating a Weight Loss Goal
+
+```bash
+goalt create "Lose Weight" -d "Lose 20 pounds" -t 20 -u "lbs"
+goalt measure "Lose Weight" -v 5 -u "lbs"
+goalt status "Lose Weight"
+```
+
+### Creating a Savings Goal
+
+```bash
+goalt create "Emergency Fund" -d "Build $10k emergency fund" -t 10000 -u "USD"
+goalt measure "Emergency Fund" -v 2500 -u "USD"
+goalt list-goals
+```
+
+### Creating a Reading Goal
+
+```bash
+goalt create "Read Books" -d "Read 12 books this year" -t 12 -u "books"
+goalt measure "Read Books" -v 3 -u "books"
+goalt status "Read Books"
+```
+
 ## Commands
 
 ### goalt create

@@ -1,0 +1,8 @@
+name: goalt
+description: Generic Goal-Oriented Planning (GOAP) and Hierarchical Task Network (HTN) AI planning engine
+agent: orin
+version: 0.1.0
+stream: ai
+dependencies: []
+entry_points:
+  cli: goalt.cli:main

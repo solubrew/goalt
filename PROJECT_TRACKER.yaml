@@ -1,0 +1,561 @@
+agent: orin
+analysis:
+  counts:
+    directories: 18
+    file_sizes:
+      goalt/__init__.py: 1521
+      goalt/cli.py: 1684
+      goalt/core.py: 2731
+      goalt/planners/__init__.py: 464
+      goalt/planning/__init__.py: 925
+      goalt/planning/domain.py: 4249
+      goalt/planning/executor.py: 7329
+      goalt/planning/goap.py: 12609
+      goalt/planning/htn.py: 9518
+      goalt/planning/pddl.py: 13091
+      goalt/planning/planner.py: 4017
+      goalt/planning/state.py: 4260
+      tests/e2e/test_e2e.py: 1770
+      tests/integration/test_integration.py: 985
+      tests/unit/test_core.py: 5649
+      tests/unit/test_domain.py: 11031
+      tests/unit/test_executor.py: 6289
+      tests/unit/test_goap.py: 8662
+      tests/unit/test_htn.py: 5426
+      tests/unit/test_pddl.py: 6876
+    files_by_type:
+      (no extension): 8
+      .TAG: 2
+      .iml: 1
+      .ini: 1
+      .md: 9
+      .py: 20
+      .toml: 1
+      .txt: 5
+      .xml: 4
+      .yaml: 1
+    per_file:
+      goalt/__init__.py:
+        class_count: 0
+        file_size: 1521
+        function_count: 0
+        import_count: 2
+        word_count: 159
+      goalt/cli.py:
+        class_count: 0
+        file_size: 1684
+        function_count: 5
+        import_count: 2
+        word_count: 157
+      goalt/core.py:
+        class_count: 4
+        file_size: 2731
+        function_count: 0
+        import_count: 4
+        word_count: 273
+      goalt/planners/__init__.py:
+        class_count: 0
+        file_size: 464
+        function_count: 0
+        import_count: 3
+        word_count: 41
+      goalt/planning/__init__.py:
+        class_count: 0
+        file_size: 925
+        function_count: 0
+        import_count: 7
+        word_count: 87
+      goalt/planning/domain.py:
+        class_count: 6
+        file_size: 4249
+        function_count: 0
+        import_count: 2
+        word_count: 452
+      goalt/planning/executor.py:
+        class_count: 3
+        file_size: 7329
+        function_count: 0
+        import_count: 5
+        word_count: 533
+      goalt/planning/goap.py:
+        class_count: 4
+        file_size: 12609
+        function_count: 1
+        import_count: 7
+        word_count: 1125
+      goalt/planning/htn.py:
+        class_count: 2
+        file_size: 9518
+        function_count: 1
+        import_count: 5
+        word_count: 857
+      goalt/planning/pddl.py:
+        class_count: 6
+        file_size: 13091
+        function_count: 2
+        import_count: 6
+        word_count: 1052
+      goalt/planning/planner.py:
+        class_count: 4
+        file_size: 4017
+        function_count: 0
+        import_count: 5
+        word_count: 423
+      goalt/planning/state.py:
+        class_count: 2
+        file_size: 4260
+        function_count: 0
+        import_count: 2
+        word_count: 419
+      tests/e2e/test_e2e.py:
+        class_count: 1
+        file_size: 1770
+        function_count: 0
+        import_count: 3
+        word_count: 165
+      tests/integration/test_integration.py:
+        class_count: 1
+        file_size: 985
+        function_count: 0
+        import_count: 1
+        word_count: 94
+      tests/unit/test_core.py:
+        class_count: 3
+        file_size: 5649
+        function_count: 0
+        import_count: 3
+        word_count: 401
+      tests/unit/test_domain.py:
+        class_count: 7
+        file_size: 11031
+        function_count: 0
+        import_count: 2
+        word_count: 866
+      tests/unit/test_executor.py:
+        class_count: 5
+        file_size: 6289
+        function_count: 0
+        import_count: 3
+        word_count: 442
+      tests/unit/test_goap.py:
+        class_count: 5
+        file_size: 8662
+        function_count: 0
+        import_count: 3
+        word_count: 713
+      tests/unit/test_htn.py:
+        class_count: 2
+        file_size: 5426
+        function_count: 0
+        import_count: 3
+        word_count: 423
+      tests/unit/test_pddl.py:
+        class_count: 3
+        file_size: 6876
+        function_count: 0
+        import_count: 3
+        word_count: 523
+audit_date: '1773506761.182666'
+dimensions:
+  agent_awareness:
+    details:
+      score: 0
+      status: fail
+    score: 0
+    status: fail
+  changelog_tracking:
+    details:
+      issues: []
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  ci_cd_config:
+    details:
+      ci_cd_found: []
+      issues:
+      - fix: Add CI/CD configuration (GitHub Actions, GitLab CI, etc.)
+        rule: No CI/CD configuration found
+        severity: high
+      score: 0
+      status: fail
+    score: 0
+    status: fail
+  ci_cd_documentation:
+    details:
+      ci_cd_docs_found: []
+      issues:
+      - fix: Create CONTRIBUTING.md or docs/ci-cd.md with CI/CD pipeline documentation
+        rule: No CI/CD documentation found
+        severity: high
+      score: 0
+      status: fail
+    score: 0
+    status: fail
+  cli_documentation:
+    details:
+      exists: true
+      score: 33
+      sections_found:
+      - Arguments
+      sections_missing:
+      - Usage
+      - Examples
+      status: fail
+    score: 33
+    status: fail
+  code_quality_pylint:
+    details:
+      issues: []
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  configuration:
+    details:
+      config_exists: false
+      score: 0
+      status: fail
+    score: 0
+    status: fail
+  dependency_strategy:
+    details:
+      external_imports: 69
+      info: 'Hint: 68 GitVein projects available but not used: PyQt5Pandas, apig,
+        asolutionfor, axn, basicbot...'
+      internal_import_details:
+      - file: goalt/__init__.py
+        module: goalt.core
+        project: goalt
+      - file: goalt/__init__.py
+        module: goalt.core
+        project: goalt
+      - file: goalt/__init__.py
+        module: goalt.core
+        project: goalt
+      - file: goalt/__init__.py
+        module: goalt.core
+        project: goalt
+      - file: goalt/planning/__init__.py
+        module: goalt.planning.domain
+        project: goalt
+      - file: goalt/planning/__init__.py
+        module: goalt.planning.domain
+        project: goalt
+      - file: goalt/planning/__init__.py
+        module: goalt.planning.domain
+        project: goalt
+      - file: goalt/planning/__init__.py
+        module: goalt.planning.domain
+        project: goalt
+      - file: goalt/planning/__init__.py
+        module: goalt.planning.domain
+        project: goalt
+      - file: goalt/planning/__init__.py
+        module: goalt.planning.domain
+        project: goalt
+      internal_imports: 35
+      internal_projects_used:
+      - goalt
+      leverage_score: 33.65
+      score: 100
+      status: pass
+      total_imports: 104
+    score: 100
+    status: pass
+  documentation:
+    details:
+      missing:
+      - CONTRIBUTING.md
+      present:
+      - README.md
+      - CHANGES.md
+      - STATE.md
+      score: 75
+      status: pass
+    score: 75
+    status: pass
+  duplicate_files:
+    details:
+      duplicate_count: 0
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  error_handling:
+    details:
+      bare_excepts: 0
+      generic_excepts: 0
+      issues: []
+      proper_try_except: 1
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  file_sizes:
+    details:
+      large_file_count: 0
+      score: 100
+      small_file_count: 0
+      status: pass
+    score: 100
+    status: pass
+  git_workflow:
+    details:
+      branch: orin-ws
+      has_commits: true
+      is_git_repo: true
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  import_organization:
+    details:
+      has_isort_config: false
+      issues:
+      - fix: Add isort configuration to pyproject.toml or .isort.cfg
+        rule: No isort configuration found
+        severity: low
+      potential_misordered: 0
+      score: 75
+      status: partial
+    score: 75
+    status: partial
+  kiss_dry:
+    details:
+      duplicate_warnings: 0
+      magic_numbers_found: 0
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  lambda_antipattern:
+    details:
+      antipattern_count: 0
+      issues: []
+      score: 100
+      status: pass
+      total_lambdas: 1
+    score: 100
+    status: pass
+  license_dependencies:
+    details:
+      issues:
+      - fix: Replace with MIT-licensed alternatives
+        packages:
+        - Babel (BSD License)
+        - Flask (BSD-3-Clause)
+        - ImageIO (BSD-2-Clause)
+        - Jinja2 (BSD License)
+        - Jinja2 (BSD License)
+        rule: 'Non-MIT licenses: 311/586'
+        severity: high
+      - fix: Verify license manually or remove dependency
+        packages:
+        - PyAudio
+        - apturl
+        - command-not-found
+        - cupshelpers
+        - distro-info
+        rule: 'Unknown licenses: 15/586'
+        severity: high
+      mit_percentage: 44.4
+      score: 25
+      status: partial
+      tools_available:
+      - pip-licenses
+      tools_checked:
+      - fossa
+      - safety
+      - pip-licenses
+      - dependency-check
+    score: 25
+    status: partial
+  licenses:
+    details:
+      issues: []
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  logging:
+    details:
+      print_files:
+      - goalt/planning/goap.py
+      print_statements: 1
+      score: 0
+      status: fail
+      uses_logging: false
+      uses_logma: false
+    score: 0
+    status: fail
+  mkdocs_mkdocstrings:
+    details:
+      docs_directory: true
+      has_index_md: true
+      has_mkdocstrings: false
+      issues:
+      - fix: Create mkdocs.yml with mkdocstrings plugin for API documentation
+        rule: docs/ directory exists but no MkDocs configuration
+        severity: high
+      mkdocs_config: null
+      score: 50
+      status: partial
+    score: 50
+    status: partial
+  module_cli_coverage:
+    details:
+      cli_commands:
+      - create
+      - list_goals
+      - main
+      - measure
+      - status
+      context:
+        actual: 0/4 modules have CLI commands (0%)
+        description: Ensures every module has a corresponding CLI command for accessibility
+        dimension: module_cli_coverage
+        expected: All modules should have CLI commands (100% coverage at 80% threshold)
+        fix_guidance: 'Add CLI commands for: cli, core, planners, planning. Map each
+          module to a CLI command in cli.py using subparsers.add_parser(''planners'').'
+        what_it_tests: Whether each Python module in the package has a matching CLI
+          command entry point
+        why_partial_or_fail: 'Modules missing CLI commands: cli, core, planners, planning.
+          Available CLI commands found: create, list_goals, main, measure, status.
+          Each module should have either: (1) a matching @cli.command()/@app.command()
+          decorator, (2) a subparsers.add_parser() call matching the module name,
+          or (3) a cmd_XXX function in cli.py that maps to the module.'
+      covered_modules: 0
+      issues:
+      - fix: Add CLI commands for each module
+        rule: No CLI commands found for modules
+        severity: critical
+        uncovered_modules:
+        - planners
+        - core
+        - cli
+        - planning
+      module_list:
+      - cli
+      - core
+      - planners
+      - planning
+      score: 0
+      status: fail
+      total_modules: 4
+      uncovered_modules: 4
+    score: 0
+    status: fail
+  readme_quality:
+    details:
+      issues: []
+      score: 60
+      sections_found:
+      - installation
+      - usage
+      - features
+      sections_required:
+      - installation
+      - usage
+      - features
+      status: partial
+      word_count: 213
+    score: 60
+    status: partial
+  security_bandit:
+    details:
+      details:
+        coverage_pct: 0.0
+        files_checked: 0
+        total_python_files: 20
+      issues:
+      - fix: Ensure Bandit scans at least 35% of Python files
+        rule: 'Bandit coverage too low: 0/20 files (0.0%)'
+        severity: critical
+      score: 0
+      status: fail
+    score: 0
+    status: fail
+  security_ruff:
+    details:
+      issues: []
+      score: 75
+      status: partial
+    score: 75
+    status: partial
+  structure:
+    details:
+      missing_dirs: []
+      missing_files: []
+      present_dirs:
+      - goalt.egg-info
+      - goalt
+      - docs
+      - tests
+      - skills
+      present_files:
+      - CLI.md
+      - pyproject.toml
+      - STATE.md
+      - pytest.ini
+      - README.md
+      - CHANGES.md
+      - LICENSE
+      - CODING_STANDARDS.md
+      - PROJECT_TRACKER.yaml
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  testing:
+    details:
+      score: 100
+      status: pass
+      test_dir: tests
+      test_file_count: 8
+    score: 100
+    status: pass
+  todo_tracking:
+    details:
+      issues: []
+      score: 100
+      status: pass
+      todo_count: 0
+    score: 100
+    status: pass
+  type_annotations:
+    details:
+      annotated_functions: 87
+      annotation_percentage: 40.3
+      issues:
+      - fix: Add type hints to function signatures and return types
+        rule: 'Type annotation coverage: 40.3%'
+        severity: medium
+      score: 60
+      status: partial
+      total_functions: 216
+    score: 60
+    status: partial
+  type_check_pyright:
+    details:
+      issues: []
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  wrapper_antipattern:
+    details:
+      issues: []
+      score: 100
+      status: pass
+      total_functions: 216
+      wrapper_count: 0
+    score: 100
+    status: pass
+overall_score: 67.14
+project: goalt
+summary:
+  failing: 8
+  gitvein_projects_available: 69
+  passing: 16
+  total_dimensions: 30
