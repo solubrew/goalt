@@ -3,9 +3,8 @@ Test GOAP planning module.
 """
 
 import pytest
-from goalt.planning.goap import (
-    GOAPPlanner, GOAPAction, WorldState, GOAPPlan, goap_action
-)
+from goalt.planning.goap import Planner, GOAPAction, WorldState
+from goalt.planning import GOAPGoal, Plan
 from goalt.planning.domain import State, Predicate, Literal
 
 
@@ -116,13 +115,13 @@ class TestGOAPAction:
         assert goap.name == "test"
 
 
-class TestGOAPPlanner:
+class TestPlanner:
     """Test GOAP planner."""
     
     @pytest.fixture
     def simple_planner(self):
         """Create a simple GOAP planner."""
-        planner = GOAPPlanner()
+        planner = Planner()
         
         # Add robot actions
         planner.add_action(GOAPAction(
@@ -173,7 +172,7 @@ class TestGOAPPlanner:
     
     def test_plan_with_goal(self):
         """Test planning to achieve a specific goal."""
-        planner = GOAPPlanner()
+        planner = Planner()
         
         # Action that achieves goal directly
         planner.add_action(GOAPAction(
@@ -194,7 +193,7 @@ class TestGOAPPlanner:
     
     def test_plan_cost(self):
         """Test that plan cost is calculated correctly."""
-        planner = GOAPPlanner()
+        planner = Planner()
         
         # Two actions
         planner.add_action(GOAPAction(
@@ -221,7 +220,7 @@ class TestGOAPPlanner:
     
     def test_plan_failure(self):
         """Test that planning fails when no path exists."""
-        planner = GOAPPlanner()
+        planner = Planner()
         
         # Action that requires something impossible
         planner.add_action(GOAPAction(
@@ -240,7 +239,7 @@ class TestGOAPPlanner:
     
     def test_heuristic(self):
         """Test heuristic calculation."""
-        planner = GOAPPlanner()
+        planner = Planner()
         
         state = WorldState({"a": True, "b": False, "c": True})
         goal = {"a": True, "b": True, "c": False, "d": True}
@@ -253,9 +252,9 @@ class TestGOAPPlanner:
 class TestGOAPDecorators:
     """Test GOAP decorators."""
     
-    def test_goap_action_decorator(self):
-        """Test goap_action function."""
-        action = goap_action(
+    def test__decorator(self):
+        """Test  function."""
+        action = GOAPAction(
             name="test",
             preconditions={"p1": True},
             effects={"e1": True},
@@ -268,12 +267,12 @@ class TestGOAPDecorators:
         assert action.cost == 2.0
 
 
-class TestGOAPPlan:
-    """Test GOAPPlan."""
+class TestPlan:
+    """Test Plan."""
     
     def test_append(self):
         """Test appending to plan."""
-        plan = GOAPPlan()
+        plan = Plan()
         
         action = GOAPAction("test", cost=5.0)
         plan.append(action)
@@ -283,7 +282,7 @@ class TestGOAPPlan:
     
     def test_str(self):
         """Test string representation."""
-        plan = GOAPPlan()
+        plan = Plan()
         plan.append(GOAPAction("a1"))
         plan.append(GOAPAction("a2"))
         
@@ -294,7 +293,7 @@ class TestGOAPPlan:
     
     def test_reverse(self):
         """Test reversing plan."""
-        plan = GOAPPlan()
+        plan = Plan()
         plan.append(GOAPAction("a1"))
         plan.append(GOAPAction("a2"))
         
