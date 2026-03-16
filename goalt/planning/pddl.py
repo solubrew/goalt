@@ -267,12 +267,13 @@ class PDDLPlanner(Planner):
             goal_state = goal
         
         # Use a simple forward-chaining planner
-        return self._forward_plan(initial_state, goal_state)
+        return self._forward_plan(initial_state, goal_state, **kwargs)
     
     def _forward_plan(
         self,
         initial: WorldState,
-        goal: WorldState
+        goal: WorldState,
+        **kwargs
     ) -> Plan | None:
         """
         Simple forward-chaining plan search.
