@@ -1,18 +1,18 @@
 agent: orin
 analysis:
   counts:
-    directories: 25
+    directories: 23
     file_sizes:
       goalt/__init__.py: 1521
       goalt/__main__.py: 100
-      goalt/cli.py: 2926
-      goalt/core.py: 3589
+      goalt/cli.py: 4897
+      goalt/core.py: 9449
       goalt/evaluator.py: 11904
-      goalt/examples/run_evaluation.py: 2117
-      goalt/loader.py: 5920
+      goalt/examples/run_evaluation.py: 2414
+      goalt/loader.py: 6011
       goalt/planners/__init__.py: 464
       goalt/planning/__init__.py: 925
-      goalt/planning/domain.py: 4249
+      goalt/planning/domain.py: 7446
       goalt/planning/executor.py: 7329
       goalt/planning/goap.py: 12669
       goalt/planning/htn.py: 9518
@@ -21,25 +21,24 @@ analysis:
       goalt/planning/state.py: 4260
       goalt/sources/__init__.py: 212
       goalt/sources/axn_source.py: 9991
+      tests/conftest.py: 259
       tests/e2e/test_e2e.py: 1770
       tests/integration/test_integration.py: 985
       tests/unit/test_core.py: 5649
       tests/unit/test_domain.py: 11031
-      tests/unit/test_executor.py: 6289
-      tests/unit/test_goap.py: 8662
+      tests/unit/test_executor.py: 4208
+      tests/unit/test_goap.py: 8602
       tests/unit/test_htn.py: 5426
       tests/unit/test_pddl.py: 6876
     files_by_type:
-      (no extension): 13
+      (no extension): 10
       .TAG: 2
-      .iml: 1
       .ini: 1
-      .json: 1
+      .json: 2
       .md: 13
-      .py: 26
+      .py: 27
       .toml: 1
       .txt: 5
-      .xml: 4
       .yaml: 19
       .yml: 1
     per_file:
@@ -57,16 +56,16 @@ analysis:
         word_count: 14
       goalt/cli.py:
         class_count: 0
-        file_size: 2926
-        function_count: 13
+        file_size: 4897
+        function_count: 20
         import_count: 3
-        word_count: 286
+        word_count: 459
       goalt/core.py:
-        class_count: 4
-        file_size: 3589
+        class_count: 7
+        file_size: 9449
         function_count: 0
-        import_count: 4
-        word_count: 360
+        import_count: 5
+        word_count: 926
       goalt/evaluator.py:
         class_count: 5
         file_size: 11904
@@ -75,16 +74,16 @@ analysis:
         word_count: 978
       goalt/examples/run_evaluation.py:
         class_count: 0
-        file_size: 2117
+        file_size: 2414
         function_count: 1
-        import_count: 4
-        word_count: 203
+        import_count: 5
+        word_count: 215
       goalt/loader.py:
         class_count: 1
-        file_size: 5920
+        file_size: 6011
         function_count: 3
-        import_count: 7
-        word_count: 597
+        import_count: 8
+        word_count: 605
       goalt/planners/__init__.py:
         class_count: 0
         file_size: 464
@@ -98,11 +97,11 @@ analysis:
         import_count: 7
         word_count: 87
       goalt/planning/domain.py:
-        class_count: 6
-        file_size: 4249
+        class_count: 10
+        file_size: 7446
         function_count: 0
-        import_count: 2
-        word_count: 452
+        import_count: 3
+        word_count: 788
       goalt/planning/executor.py:
         class_count: 3
         file_size: 7329
@@ -151,6 +150,12 @@ analysis:
         function_count: 1
         import_count: 5
         word_count: 821
+      tests/conftest.py:
+        class_count: 0
+        file_size: 259
+        function_count: 0
+        import_count: 2
+        word_count: 34
       tests/e2e/test_e2e.py:
         class_count: 1
         file_size: 1770
@@ -176,16 +181,16 @@ analysis:
         import_count: 2
         word_count: 866
       tests/unit/test_executor.py:
-        class_count: 5
-        file_size: 6289
+        class_count: 3
+        file_size: 4208
         function_count: 0
         import_count: 3
-        word_count: 442
+        word_count: 296
       tests/unit/test_goap.py:
         class_count: 5
-        file_size: 8662
+        file_size: 8602
         function_count: 0
-        import_count: 3
+        import_count: 4
         word_count: 713
       tests/unit/test_htn.py:
         class_count: 2
@@ -199,7 +204,7 @@ analysis:
         function_count: 0
         import_count: 3
         word_count: 523
-audit_date: '1773508179.2352676'
+audit_date: '1773704922.7807794'
 dimensions:
   agent_awareness:
     details:
@@ -207,18 +212,29 @@ dimensions:
       status: fail
     score: 0
     status: fail
+  base_class_duplication:
+    details:
+      base_class_duplication_count: 0
+      issues: []
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   changelog_tracking:
     details:
       issues:
       - fix: Add entries to CHANGES.md for recent changes
-        rule: 'Low changelog coverage: 60%'
+        rule: 'Low changelog coverage: 27%'
         severity: high
         unmatched_commits:
-        - '92b5eed feat: Add AXN task goal evaluation system'
-        - 'c06716c Compliance: Fix 8 failing dimensions'
-      score: 60
+        - f50a0f5 Fix syntax error in test_goap.py - missing GOAPActio
+        - 7d429c6 Add conftest.py to fix test imports
+        - '874e9a1 fix: add pythonpath to pytest.ini for test imports'
+        - ceade67 Update core.py
+        - 51558eb Remove .idea directory from version control
+      score: 20
       status: partial
-    score: 60
+    score: 20
     status: partial
   ci_cd_config:
     details:
@@ -234,6 +250,15 @@ dimensions:
       ci_cd_docs_found:
       - CONTRIBUTING.md
       - docs/ci-cd.md
+      issues: []
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  circular_dependencies:
+    details:
+      cycles: []
+      import_cycle_count: 0
       issues: []
       score: 100
       status: pass
@@ -265,10 +290,131 @@ dimensions:
       status: pass
     score: 100
     status: pass
+  data_clumps:
+    details:
+      data_clump_count: 0
+      issues: []
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  dead_code:
+    details:
+      issues:
+      - fix: Remove unused imports
+        items:
+        - file: goalt/evaluator.py
+          name: from dataclasses import asdict
+          type: import_from
+        - file: goalt/evaluator.py
+          name: from typing import Any
+          type: import_from
+        - file: goalt/evaluator.py
+          name: from goalt.core import GoalDefinition
+          type: import_from
+        - file: goalt/evaluator.py
+          name: from goalt.core import Measurement
+          type: import_from
+        - file: goalt/loader.py
+          name: from dataclasses import asdict
+          type: import_from
+        - file: goalt/loader.py
+          name: from typing import Any
+          type: import_from
+        - file: goalt/loader.py
+          name: from goalt.sources import AXNSource
+          type: import_from
+        - file: goalt/core.py
+          name: from __future__ import annotations
+          type: import_from
+        - file: goalt/planning/goap.py
+          name: from copy import deepcopy
+          type: import_from
+        - file: goalt/planning/goap.py
+          name: from goalt.planning.domain import Precondition
+          type: import_from
+        rule: 'Unused imports: 20'
+        severity: medium
+      - fix: Remove or export unused functions
+        items:
+        - file: goalt/cli.py
+          name: info
+          type: function
+        - file: goalt/cli.py
+          name: info
+          type: function
+        - file: goalt/cli.py
+          name: list
+          type: function
+        - file: goalt/cli.py
+          name: info
+          type: function
+        - file: goalt/cli.py
+          name: create
+          type: function
+        - file: goalt/cli.py
+          name: load
+          type: function
+        - file: goalt/cli.py
+          name: list
+          type: function
+        - file: goalt/cli.py
+          name: info
+          type: function
+        - file: goalt/cli.py
+          name: eval
+          type: function
+        - file: goalt/cli.py
+          name: measure
+          type: function
+        rule: 'Unused functions: 16'
+        severity: medium
+      - fix: Remove or export unused classes
+        items:
+        - file: goalt/core.py
+          name: Goal
+          type: class
+        - file: goalt/core.py
+          name: ProcessBoundary
+          type: class
+        - file: goalt/core.py
+          name: AntiGoal
+          type: class
+        - file: goalt/planning/goap.py
+          name: NPC
+          type: class
+        - file: goalt/planning/htn.py
+          name: HTNPlanner
+          type: class
+        - file: goalt/planning/pddl.py
+          name: PDDLPlanner
+          type: class
+        - file: goalt/planning/domain.py
+          name: TruthValue
+          type: class
+        - file: goalt/planning/domain.py
+          name: Domain
+          type: class
+        - file: goalt/planning/executor.py
+          name: Executor
+          type: class
+        - file: goalt/planning/planner.py
+          name: Planner
+          type: class
+        rule: 'Unused classes: 10'
+        severity: medium
+      score: 52.0
+      status: partial
+      total_unused: 46
+      unused_class_count: 10
+      unused_function_count: 16
+      unused_import_count: 20
+    score: 52.0
+    status: partial
   dependency_strategy:
     details:
-      external_imports: 83
-      info: 'Hint: 68 GitVein projects available but not used: PyQt5Pandas, apig,
+      external_imports: 89
+      info: 'Hint: 64 GitVein projects available but not used: PyQt5Pandas, apig,
         asolutionfor, axn, basicbot...'
       internal_import_details:
       - file: goalt/__main__.py
@@ -301,13 +447,13 @@ dimensions:
       - file: goalt/planning/__init__.py
         module: goalt.planning.domain
         project: goalt
-      internal_imports: 40
+      internal_imports: 37
       internal_projects_used:
       - goalt
-      leverage_score: 32.52
+      leverage_score: 29.37
       score: 100
       status: pass
-      total_imports: 123
+      total_imports: 126
     score: 100
     status: pass
   documentation:
@@ -325,6 +471,8 @@ dimensions:
   duplicate_files:
     details:
       duplicate_count: 0
+      duplicates: {}
+      issues: []
       score: 100
       status: pass
     score: 100
@@ -332,29 +480,74 @@ dimensions:
   error_handling:
     details:
       bare_excepts: 0
-      generic_excepts: 2
-      issues:
-      - fix: Use specific exception types instead of Exception
-        rule: 'Generic Exception excepts found: 2'
-        severity: medium
+      generic_excepts: 4
+      issues: []
       proper_try_except: 4
-      score: 90
+      score: 100
       status: pass
-    score: 90
+    score: 100
+    status: pass
+  external_dependencies_declared:
+    details:
+      declared_count: 0
+      declared_internal: []
+      issues:
+      - fix: Add these packages to [project.dependencies] in pyproject.toml
+        packages:
+        - click
+        - heapq
+        - pytest
+        - yaml
+        rule: 'External dependencies not declared in pyproject.toml: 4 packages'
+        severity: critical
+      score: 40
+      status: partial
+      undeclared_external:
+      - click
+      - heapq
+      - pytest
+      - yaml
+      used_external_count: 4
+    score: 40
+    status: partial
+  feature_envy:
+    details:
+      feature_envy_count: 2
+      issues: []
+      score: 100
+      status: pass
+    score: 100
     status: pass
   file_sizes:
     details:
       large_file_count: 0
-      score: 100
-      small_file_count: 0
-      status: pass
-    score: 100
-    status: pass
+      score: 75
+      small_file_count: 1
+      status: partial
+    score: 75
+    status: partial
   git_workflow:
     details:
       branch: orin-ws
       has_commits: true
       is_git_repo: true
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  god_class:
+    details:
+      god_class_count: 0
+      issues: []
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  import_cycle:
+    details:
+      cycles: []
+      import_cycle_count: 0
+      issues: []
       score: 100
       status: pass
     score: 100
@@ -382,7 +575,7 @@ dimensions:
       issues: []
       score: 100
       status: pass
-      total_lambdas: 2
+      total_lambdas: 3
     score: 100
     status: pass
   license_dependencies:
@@ -392,10 +585,10 @@ dimensions:
         packages:
         - Babel (BSD License)
         - Flask (BSD-3-Clause)
+        - GitPython (BSD-3-Clause)
         - ImageIO (BSD-2-Clause)
         - Jinja2 (BSD License)
-        - Jinja2 (BSD License)
-        rule: 'Non-MIT licenses: 312/592'
+        rule: 'Non-MIT licenses: 318/579'
         severity: high
       - fix: Verify license manually or remove dependency
         packages:
@@ -404,11 +597,11 @@ dimensions:
         - command-not-found
         - cupshelpers
         - distro-info
-        rule: 'Unknown licenses: 16/592'
+        rule: 'Unknown licenses: 14/579'
         severity: high
-      mit_percentage: 44.6
-      score: 25
-      status: partial
+      mit_percentage: 42.7
+      score: 80
+      status: pass
       tools_available:
       - pip-licenses
       tools_checked:
@@ -416,8 +609,8 @@ dimensions:
       - safety
       - pip-licenses
       - dependency-check
-    score: 25
-    status: partial
+    score: 80
+    status: pass
   licenses:
     details:
       issues: []
@@ -427,16 +620,82 @@ dimensions:
     status: pass
   logging:
     details:
-      print_files:
-      - goalt/examples/run_evaluation.py
-      - goalt/loader.py
-      print_statements: 26
-      score: 75
-      status: partial
+      print_files: []
+      print_statements: 0
+      score: 100
+      status: pass
       uses_logging: true
       uses_logma: false
-    score: 75
-    status: partial
+    score: 100
+    status: pass
+  long_method:
+    details:
+      issues: []
+      long_method_count: 0
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  magic_numbers:
+    details:
+      issues:
+      - fix: Replace magic numbers with named constants
+        items:
+        - file: goalt/core.py
+          line: 118
+          type: float
+          value: 100.0
+        - file: goalt/planning/executor.py
+          line: 205
+          type: float
+          value: 100.0
+        - file: goalt/sources/axn_source.py
+          line: 148
+          type: float
+          value: 100.0
+        - file: tests/unit/test_core.py
+          line: 17
+          type: float
+          value: 10.0
+        - file: tests/unit/test_core.py
+          line: 40
+          type: float
+          value: 42.195
+        - file: tests/unit/test_core.py
+          line: 55
+          type: float
+          value: 50.0
+        - file: tests/unit/test_core.py
+          line: 77
+          type: float
+          value: 25.0
+        - file: tests/unit/test_core.py
+          line: 89
+          type: float
+          value: 100.0
+        - file: tests/unit/test_core.py
+          line: 147
+          type: float
+          value: 50.0
+        - file: tests/unit/test_core.py
+          line: 15
+          type: float
+          value: 10.0
+        rule: 'Magic numbers detected: 35'
+        severity: medium
+      magic_number_count: 35
+      score: 0
+      status: fail
+    score: 0
+    status: fail
+  message_chains:
+    details:
+      chain_count: 0
+      issues: []
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   mkdocs_mkdocstrings:
     details:
       docs_directory: true
@@ -454,53 +713,29 @@ dimensions:
       - cli
       - core
       - create
+      - eval
+      - evaluator
       - info
       - list
       - list-goals
+      - load
+      - loader
       - measure
       - planners
       - planning
+      - sources
       - status
       context:
-        actual: 4/7 modules have CLI commands (57%)
+        actual: 7/7 modules have CLI commands (100%)
         description: Ensures every module has a corresponding CLI command for accessibility
         dimension: module_cli_coverage
         expected: All modules should have CLI commands (100% coverage at 80% threshold)
-        fix_guidance: 'Add CLI commands for: evaluator, loader, sources. Map each
-          module to a CLI command in cli.py using subparsers.add_parser(''sources'').'
+        fix_guidance: ''
         what_it_tests: Whether each Python module in the package has a matching CLI
           command entry point
-        why_partial_or_fail: 'Modules missing CLI commands: evaluator, loader, sources.
-          Available CLI commands found: cli, core, create, info, list, list-goals,
-          measure, planners, planning, status. Each module should have either: (1)
-          a matching @cli.command()/@app.command() decorator, (2) a subparsers.add_parser()
-          call matching the module name, or (3) a cmd_XXX function in cli.py that
-          maps to the module.'
-      covered_modules: 4
-      issues:
-      - available_cli_commands:
-        - cli
-        - planners
-        - planning
-        - list-goals
-        - measure
-        - status
-        - create
-        - list
-        - info
-        - core
-        covered_modules:
-        - cli
-        - planners
-        - planning
-        - core
-        fix: 'Add CLI commands for: sources, loader, evaluator'
-        rule: 'CLI coverage: 4/7 modules'
-        severity: medium
-        uncovered_modules:
-        - sources
-        - loader
-        - evaluator
+        why_partial_or_fail: ''
+      covered_modules: 7
+      issues: []
       module_list:
       - cli
       - core
@@ -509,12 +744,37 @@ dimensions:
       - planners
       - planning
       - sources
-      score: 57
-      status: partial
+      score: 100
+      status: pass
       total_modules: 7
-      uncovered_modules: 3
-    score: 57
-    status: partial
+      uncovered_modules: 0
+    score: 100
+    status: pass
+  parallel_inheritance:
+    details:
+      issues: []
+      parallel_inheritance_count: 0
+      score: 100
+      status: pass
+    score: 100
+    status: pass
+  pii_secrets:
+    details:
+      files_with_secrets: 0
+      findings: []
+      score: 100
+      secrets_found: 0
+      status: pass
+    score: 100
+    status: pass
+  private_leak:
+    details:
+      issues: []
+      private_leak_count: 0
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   readme_quality:
     details:
       issues: []
@@ -534,24 +794,23 @@ dimensions:
   security_bandit:
     details:
       details:
-        coverage_pct: 0.0
-        files_checked: 0
-        total_python_files: 26
-      issues:
-      - fix: Ensure Bandit scans at least 35% of Python files
-        rule: 'Bandit coverage too low: 0/26 files (0.0%)'
-        severity: critical
-      score: 0
-      status: fail
-    score: 0
-    status: fail
+        files_scanned: 18
+        high: 0
+        low: 0
+        medium: 0
+        total: 0
+      issues: []
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   security_ruff:
     details:
       issues: []
-      score: 75
-      status: partial
-    score: 75
-    status: partial
+      score: 80
+      status: pass
+    score: 80
+    status: pass
   structure:
     details:
       missing_dirs: []
@@ -562,6 +821,7 @@ dimensions:
       - goalt
       - docs
       - tests
+      - test_reports
       - skills
       present_files:
       - CLI.md
@@ -580,6 +840,26 @@ dimensions:
       status: pass
     score: 100
     status: pass
+  switch_abuse:
+    details:
+      issues:
+      - fix: Consider using a dictionary or strategy pattern instead of repeated conditionals
+        patterns:
+        - checks: 5
+          file: goalt/evaluator.py
+          function: if/elif chain
+          variable: condition
+        - checks: 4
+          file: goalt/evaluator.py
+          function: if/elif chain
+          variable: rule_type
+        rule: 'Switch abuse detected: 2 patterns'
+        severity: medium
+      score: 70
+      status: partial
+      switch_abuse_count: 2
+    score: 70
+    status: partial
   testing:
     details:
       score: 100
@@ -596,39 +876,68 @@ dimensions:
       todo_count: 0
     score: 100
     status: pass
-  type_annotations:
-    details:
-      annotated_functions: 117
-      annotation_percentage: 45.5
-      issues:
-      - fix: Add type hints to function signatures and return types
-        rule: 'Type annotation coverage: 45.5%'
-        severity: medium
-      score: 60
-      status: partial
-      total_functions: 257
-    score: 60
-    status: partial
-  type_check_pyright:
+  try_except_imports:
     details:
       issues: []
       score: 100
       status: pass
+      violation_count: 0
     score: 100
     status: pass
+  type_annotations:
+    details:
+      annotated_functions: 148
+      annotation_percentage: 50.9
+      issues: []
+      score: 100
+      status: pass
+      total_functions: 291
+    score: 100
+    status: pass
+  type_check_pyright:
+    details:
+      issues:
+      - fix: Fix type errors
+        rule: 'Pyright errors: 74'
+        severity: critical
+      score: 50.4
+      status: partial
+    score: 50.4
+    status: partial
   wrapper_antipattern:
     details:
       issues: []
       score: 100
       status: pass
-      total_functions: 257
+      total_functions: 291
       wrapper_count: 0
     score: 100
     status: pass
-overall_score: 78.16
+overall_score: 80.38
 project: goalt
 summary:
   failing: 2
-  gitvein_projects_available: 69
-  passing: 21
-  total_dimensions: 30
+  gitvein_projects_available: 65
+  passing: 37
+  total_dimensions: 46
+test_execution:
+  duration_seconds: 1.34348
+  project_score: 0.0
+  report_file: /home/solubrew/.orin/workspace/projects/goalt/test_reports/pytest_report.json
+  results:
+    tests_failed: 0
+    tests_passed: 0
+    tests_run: 0
+    tests_skipped: 0
+  runner: falcon
+  score_adjustment: -10
+  score_threshold: 80.0
+  should_run: true
+  status: skipped
+  status_message: -10% penalty (0 tests ran)
+  timestamp: ''
+versions:
+  project: f50a0f5
+  project_status: dirty
+  project_uncommitted_changes: 5
+  sasquatch: unknown

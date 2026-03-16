@@ -2,6 +2,8 @@
 Core goal definitions and structures for GoaLT.
 """
 
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
@@ -15,6 +17,41 @@ class GoalStatus(Enum):
     ACHIEVED = "achieved"
     FAILED = "failed"
     ABANDONED = "abandoned"
+
+
+@dataclass
+class Goal:
+    """A goal instance with status tracking."""
+    definition: GoalDefinition
+    status: GoalStatus = GoalStatus.DRAFT
+    achieved_at: datetime | None = None
+    
+    def activate(self) -> None:
+        """Mark the goal as active."""
+        self.status = GoalStatus.ACTIVE
+    
+    def achieve(self) -> None:
+        """Mark the goal as achieved."""
+        self.status = GoalStatus.ACHIEVED
+        self.achieved_at = datetime.now()
+    
+    def fail(self) -> None:
+        """Mark the goal as failed."""
+        self.status = GoalStatus.FAILED
+    
+    def abandon(self) -> None:
+        """Mark the goal as abandoned."""
+        self.status = GoalStatus.ABANDONED
+    
+    @property
+    def progress(self) -> float:
+        """Get current progress percentage."""
+        return self.definition.get_progress()
+    
+    @property
+    def is_complete(self) -> bool:
+        """Check if goal is complete (achieved or failed)."""
+        return self.status in (GoalStatus.ACHIEVED, GoalStatus.FAILED)
 
 
 @dataclass
@@ -219,17 +256,8 @@ class AntiGoalDefinition:
 class AntiGoal:
     """An AntiGoal instance with status tracking."""
     definition: AntiGoalDefinition
-    status: GoalStatus = GoalStatus.DACTIVE = "active"
-    ACHIEVED = "achieved"
-    FAILED = "failed"
-    ABANDONED = "abandoned"
-
-
-@dataclass
-class Measurement:
-    """A goal instance with status tracking."""
-    definition: GoalDefinition
-    status: GoalStatus = GoalStatus.DRAFT
+    status: GoalStatus = GoalStatus.ACTIVE
+    achieved_at: datetime | None = None
     achieved_at: datetime | None = None
     
     def activate(self) -> None:

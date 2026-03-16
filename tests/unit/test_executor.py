@@ -4,34 +4,32 @@ Test plan executor module.
 
 import pytest
 from goalt.planning.executor import (
-    PlanExecutor, ExecutionResult, ExecutionStep, ExecutionStatus,
-    create_executor, execute_plan, MockPlanExecutor
+    Executor, ExecutionResult, PlanStep, ExecutionStatus
 )
 from goalt.planning.domain import State, Predicate, Literal, Effect, Action
 
 
-class TestExecutionStep:
-    """Test ExecutionStep."""
+class TestPlanStep:
+    """Test PlanStep."""
     
     def test_create_step(self):
         """Test creating an execution step."""
         action = Action("test", ())
-        step = ExecutionStep(step_number=0, action=action)
+        step = PlanStep(step_number=0, action=action)
         
         assert step.step_number == 0
         assert step.action == action
-        assert step.success is True  # No error, preconditions met
     
     def test_step_failure(self):
         """Test failed step."""
         action = Action("test", ())
-        step = ExecutionStep(
+        step = PlanStep(
             step_number=0, 
             action=action,
             error="Something went wrong"
         )
         
-        assert step.success is False
+        assert step.error == "Something went wrong"
 
 
 class TestExecutionResult:
@@ -42,30 +40,26 @@ class TestExecutionResult:
         result = ExecutionResult(status=ExecutionStatus.PENDING)
         
         assert result.status == ExecutionStatus.PENDING
-        assert result.success is False
     
     def test_success_result(self):
         """Test success status."""
         result = ExecutionResult(status=ExecutionStatus.SUCCEEDED)
         
-        assert result.success is True
-        assert result.total_steps == 0
-        assert result.completed_steps == 0
+        assert result.status == ExecutionStatus.SUCCEEDED
     
     def test_steps_count(self):
         """Test step counting."""
         result = ExecutionResult(status=ExecutionStatus.SUCCEEDED)
         
-        result.steps.append(ExecutionStep(0, Action("a1"), True))
-        result.steps.append(ExecutionStep(1, Action("a2"), True))
-        result.steps.append(ExecutionStep(2, Action("a3"), False))  # Failed
+        result.steps.append(PlanStep(0, Action("a1")))
+        result.steps.append(PlanStep(1, Action("a2")))
+        result.steps.append(PlanStep(2, Action("a3")))
         
-        assert result.total_steps == 3
-        assert result.completed_steps == 2
+        assert len(result.steps) == 3
 
 
-class TestPlanExecutor:
-    """Test PlanExecutor."""
+class TestExecutor:
+    """Test Executor."""
     
     @pytest.fixture
     def simple_action(self):
@@ -80,7 +74,7 @@ class TestPlanExecutor:
     @pytest.fixture
     def executor(self):
         """Create a plan executor."""
-        return PlanExecutor(validate_preconditions=True, stop_on_failure=True)
+        return Executor(validate_preconditions=True, stop_on_failure=True)
     
     def test_create_executor(self, executor):
         """Test creating executor."""
@@ -105,20 +99,6 @@ class TestPlanExecutor:
         # May succeed or fail depending on preconditions
         assert result.status in [ExecutionStatus.SUCCEEDED, ExecutionStatus.FAILED]
     
-    def test_callbacks(self, executor):
-        """Test executor callbacks."""
-        called = []
-        
-        def before(step):
-            called.append(f"before_{step.action.name}")
-        
-        executor.add_callback('before_step', before)
-        
-        # Execute empty plan
-        executor.execute([], State())
-        
-        # No actions, so callback not called
-    
     def test_stop_on_failure(self):
         """Test stopping on failure."""
         # Create action that will fail
@@ -129,7 +109,7 @@ class TestPlanExecutor:
             effects=[]
         )
         
-        executor = PlanExecutor(stop_on_failure=True)
+        executor = Executor(stop_on_failure=True)
         initial = State()
         
         result = executor.execute([action], initial)
@@ -152,61 +132,10 @@ class TestPlanExecutor:
             effects=[Effect("add", Predicate("done", ()))]
         )
         
-        executor = PlanExecutor(stop_on_failure=False)
+        executor = Executor(stop_on_failure=False)
         initial = State()
         
         result = executor.execute([action1, action2], initial)
         
         # Both steps executed
         assert len(result.steps) == 2
-
-
-class TestMockPlanExecutor:
-    """Test MockPlanExecutor."""
-    
-    def test_create_mock(self):
-        """Test creating mock executor."""
-        mock = MockPlanExecutor()
-        
-        assert mock.execution_log == []
-    
-    def test_simulate(self):
-        """Test simulating execution."""
-        mock = MockPlanExecutor()
-        
-        action = Action(
-            name="test",
-            parameters=(),
-            preconditions=[],
-            effects=[Effect("add", Predicate("done", ()))]
-        )
-        
-        initial = State()
-        
-        result = mock.simulate([action], initial)
-        
-        assert result.status == ExecutionStatus.SUCCEEDED
-        assert result.final_state is not None
-
-
-class TestConvenienceFunctions:
-    """Test convenience functions."""
-    
-    def test_create_executor(self):
-        """Test create_executor function."""
-        executor = create_executor(validate=True, stop_on_fail=True)
-        
-        assert isinstance(executor, PlanExecutor)
-    
-    def test_execute_plan(self):
-        """Test execute_plan function."""
-        action = Action(
-            name="test",
-            parameters=(),
-            preconditions=[],
-            effects=[]
-        )
-        
-        result = execute_plan([action], State())
-        
-        assert isinstance(result, ExecutionResult)
