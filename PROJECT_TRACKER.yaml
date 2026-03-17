@@ -16,7 +16,7 @@ analysis:
       goalt/planning/executor.py: 7329
       goalt/planning/goap.py: 12669
       goalt/planning/htn.py: 9518
-      goalt/planning/pddl.py: 13091
+      goalt/planning/pddl.py: 13119
       goalt/planning/planner.py: 4017
       goalt/planning/state.py: 4260
       goalt/sources/__init__.py: 212
@@ -27,15 +27,16 @@ analysis:
       tests/unit/test_core.py: 5649
       tests/unit/test_domain.py: 11031
       tests/unit/test_executor.py: 4208
-      tests/unit/test_goap.py: 8602
-      tests/unit/test_htn.py: 5426
-      tests/unit/test_pddl.py: 6876
+      tests/unit/test_goap.py: 5520
+      tests/unit/test_htn.py: 3126
+      tests/unit/test_pddl.py: 4721
     files_by_type:
       (no extension): 10
       .TAG: 2
       .ini: 1
       .json: 2
       .md: 13
+      .pddl: 2
       .py: 27
       .toml: 1
       .txt: 5
@@ -122,10 +123,10 @@ analysis:
         word_count: 857
       goalt/planning/pddl.py:
         class_count: 6
-        file_size: 13091
+        file_size: 13119
         function_count: 2
         import_count: 6
-        word_count: 1052
+        word_count: 1054
       goalt/planning/planner.py:
         class_count: 4
         file_size: 4017
@@ -187,24 +188,24 @@ analysis:
         import_count: 3
         word_count: 296
       tests/unit/test_goap.py:
-        class_count: 5
-        file_size: 8602
+        class_count: 6
+        file_size: 5520
         function_count: 0
         import_count: 4
-        word_count: 713
+        word_count: 452
       tests/unit/test_htn.py:
-        class_count: 2
-        file_size: 5426
-        function_count: 0
-        import_count: 3
-        word_count: 423
-      tests/unit/test_pddl.py:
         class_count: 3
-        file_size: 6876
+        file_size: 3126
         function_count: 0
         import_count: 3
-        word_count: 523
-audit_date: '1773704922.7807794'
+        word_count: 255
+      tests/unit/test_pddl.py:
+        class_count: 6
+        file_size: 4721
+        function_count: 0
+        import_count: 4
+        word_count: 369
+audit_date: '1773705617.148448'
 dimensions:
   agent_awareness:
     details:
@@ -224,14 +225,14 @@ dimensions:
     details:
       issues:
       - fix: Add entries to CHANGES.md for recent changes
-        rule: 'Low changelog coverage: 27%'
+        rule: 'Low changelog coverage: 23%'
         severity: high
         unmatched_commits:
+        - '59e5176 Fix test: check plan method instead of max_iteration'
+        - fa920ca Fix test imports to match actual API exports
         - f50a0f5 Fix syntax error in test_goap.py - missing GOAPActio
         - 7d429c6 Add conftest.py to fix test imports
         - '874e9a1 fix: add pythonpath to pytest.ini for test imports'
-        - ceade67 Update core.py
-        - 51558eb Remove .idea directory from version control
       score: 20
       status: partial
     score: 20
@@ -413,7 +414,7 @@ dimensions:
     status: partial
   dependency_strategy:
     details:
-      external_imports: 89
+      external_imports: 80
       info: 'Hint: 64 GitVein projects available but not used: PyQt5Pandas, apig,
         asolutionfor, axn, basicbot...'
       internal_import_details:
@@ -447,13 +448,13 @@ dimensions:
       - file: goalt/planning/__init__.py
         module: goalt.planning.domain
         project: goalt
-      internal_imports: 37
+      internal_imports: 39
       internal_projects_used:
       - goalt
-      leverage_score: 29.37
+      leverage_score: 32.77
       score: 100
       status: pass
-      total_imports: 126
+      total_imports: 119
     score: 100
     status: pass
   documentation:
@@ -698,15 +699,22 @@ dimensions:
     status: pass
   mkdocs_mkdocstrings:
     details:
+      coverage_percentage: 0
+      covered_modules: 0
       docs_directory: true
       has_index_md: true
       has_mkdocstrings: true
-      issues: []
+      issues:
+      - fix: Generate API docs for all modules using mkdocs-gen-files
+        rule: MkDocs configured but missing full API doc coverage
+        severity: medium
       mkdocs_config: mkdocs.yml
-      score: 100
-      status: pass
-    score: 100
-    status: pass
+      score: 75
+      status: partial
+      total_modules: 0
+      uncovered_modules: []
+    score: 75
+    status: partial
   module_cli_coverage:
     details:
       cli_commands:
@@ -824,6 +832,8 @@ dimensions:
       - test_reports
       - skills
       present_files:
+      - test_domain.pddl
+      - test_problem.pddl
       - CLI.md
       - pyproject.toml
       - STATE.md
@@ -845,14 +855,14 @@ dimensions:
       issues:
       - fix: Consider using a dictionary or strategy pattern instead of repeated conditionals
         patterns:
-        - checks: 5
-          file: goalt/evaluator.py
-          function: if/elif chain
-          variable: condition
         - checks: 4
           file: goalt/evaluator.py
           function: if/elif chain
           variable: rule_type
+        - checks: 5
+          file: goalt/evaluator.py
+          function: if/elif chain
+          variable: condition
         rule: 'Switch abuse detected: 2 patterns'
         severity: medium
       score: 70
@@ -898,11 +908,11 @@ dimensions:
     details:
       issues:
       - fix: Fix type errors
-        rule: 'Pyright errors: 74'
+        rule: 'Pyright errors: 78'
         severity: critical
-      score: 50.4
+      score: 48.8
       status: partial
-    score: 50.4
+    score: 48.8
     status: partial
   wrapper_antipattern:
     details:
@@ -913,17 +923,17 @@ dimensions:
       wrapper_count: 0
     score: 100
     status: pass
-overall_score: 80.38
+overall_score: 80.09
 project: goalt
 summary:
   failing: 2
   gitvein_projects_available: 65
-  passing: 37
+  passing: 36
   total_dimensions: 46
 test_execution:
-  duration_seconds: 1.34348
+  duration_seconds: 1.939906
   project_score: 0.0
-  report_file: /home/solubrew/.orin/workspace/projects/goalt/test_reports/pytest_report.json
+  report_file: /home/solubrew/.orin/workspace/projects/goalt/FALCON_TEST.yaml
   results:
     tests_failed: 0
     tests_passed: 0
@@ -937,7 +947,7 @@ test_execution:
   status_message: -10% penalty (0 tests ran)
   timestamp: ''
 versions:
-  project: f50a0f5
+  project: 59e5176
   project_status: dirty
-  project_uncommitted_changes: 5
+  project_uncommitted_changes: 1
   sasquatch: unknown

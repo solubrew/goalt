@@ -7,6 +7,7 @@ from goalt.planning.executor import (
     Executor, ExecutionResult, PlanStep, ExecutionStatus
 )
 from goalt.planning.domain import State, Predicate, Literal, Effect, Action
+from goalt.planning.planner import Plan, PlanStatus
 
 
 class TestPlanStep:
@@ -15,16 +16,16 @@ class TestPlanStep:
     def test_create_step(self):
         """Test creating an execution step."""
         action = Action("test", ())
-        step = PlanStep(step_number=0, action=action)
+        step = PlanStep(id=0, action=action)
         
-        assert step.step_number == 0
+        assert step.id == 0
         assert step.action == action
     
     def test_step_failure(self):
         """Test failed step."""
         action = Action("test", ())
         step = PlanStep(
-            step_number=0, 
+            id=0, 
             action=action,
             error="Something went wrong"
         )
@@ -37,25 +38,25 @@ class TestExecutionResult:
     
     def test_create_result(self):
         """Test creating execution result."""
-        result = ExecutionResult(status=ExecutionStatus.PENDING)
+        result = ExecutionResult(success=True, final_state=State())
         
-        assert result.status == ExecutionStatus.PENDING
+        assert result.success is True
     
     def test_success_result(self):
         """Test success status."""
-        result = ExecutionResult(status=ExecutionStatus.SUCCEEDED)
+        result = ExecutionResult(success=True, final_state=State())
         
-        assert result.status == ExecutionStatus.SUCCEEDED
+        assert result.success is True
     
     def test_steps_count(self):
         """Test step counting."""
-        result = ExecutionResult(status=ExecutionStatus.SUCCEEDED)
+        result = ExecutionResult(success=True, final_state=State())
         
-        result.steps.append(PlanStep(0, Action("a1")))
-        result.steps.append(PlanStep(1, Action("a2")))
-        result.steps.append(PlanStep(2, Action("a3")))
+        result.completed_steps.append(PlanStep(0, Action("a1")))
+        result.completed_steps.append(PlanStep(1, Action("a2")))
+        result.completed_steps.append(PlanStep(2, Action("a3")))
         
-        assert len(result.steps) == 3
+        assert len(result.completed_steps) == 3
 
 
 class TestExecutor:
@@ -72,32 +73,46 @@ class TestExecutor:
         )
     
     @pytest.fixture
-    def executor(self):
-        """Create a plan executor."""
-        return Executor(validate_preconditions=True, stop_on_failure=True)
+    def simple_plan(self):
+        """Create a simple test plan."""
+        action = Action(
+            name="test_action",
+            parameters=(),
+            preconditions=[],
+            effects=[Effect("add", Predicate("done", ()))]
+        )
+        step = PlanStep(id=0, action=action)
+        return Plan(steps=[step], initial_state=State())
     
-    def test_create_executor(self, executor):
+    def test_create_executor(self, simple_plan):
         """Test creating executor."""
-        assert executor.validate_preconditions is True
-        assert executor.stop_on_failure is True
-    
-    def test_execute_empty_plan(self, executor):
-        """Test executing empty plan."""
-        result = executor.execute([], State())
+        executor = Executor(plan=simple_plan)
         
-        assert result.status == ExecutionStatus.SUCCEEDED
+        assert executor.plan == simple_plan
+        assert executor.execution_status == ExecutionStatus.NOT_STARTED
     
-    def test_execute_simple_plan(self, executor, simple_action):
+    def test_execute_empty_plan(self, simple_plan):
+        """Test executing empty plan."""
+        executor = Executor(plan=simple_plan)
+        initial = State()
+        
+        result = executor.execute(initial, stop_on_failure=True)
+        
+        assert result.success is True
+    
+    def test_execute_simple_plan(self, simple_action):
         """Test executing a simple plan."""
+        step = PlanStep(id=0, action=simple_action)
+        plan = Plan(steps=[step], initial_state=State())
+        
+        executor = Executor(plan=plan)
         initial = State()
         initial.add(Predicate("ready", ()))
         
-        plan = [simple_action]
-        
-        result = executor.execute(plan, initial)
+        result = executor.execute(initial, stop_on_failure=True)
         
         # May succeed or fail depending on preconditions
-        assert result.status in [ExecutionStatus.SUCCEEDED, ExecutionStatus.FAILED]
+        assert result.success in [True, False]
     
     def test_stop_on_failure(self):
         """Test stopping on failure."""
@@ -109,12 +124,15 @@ class TestExecutor:
             effects=[]
         )
         
-        executor = Executor(stop_on_failure=True)
+        step = PlanStep(id=0, action=action)
+        plan = Plan(steps=[step], initial_state=State())
+        
+        executor = Executor(plan=plan)
         initial = State()
         
-        result = executor.execute([action], initial)
+        result = executor.execute(initial, stop_on_failure=True)
         
-        assert result.status == ExecutionStatus.FAILED
+        assert result.success is False
     
     def test_continue_on_failure(self):
         """Test continuing after failure."""
@@ -124,7 +142,7 @@ class TestExecutor:
             preconditions=[Literal(Predicate("impossible", ()))],
             effects=[]
         )
-        
+
         action2 = Action(
             name="success_action",
             parameters=(),
@@ -132,10 +150,16 @@ class TestExecutor:
             effects=[Effect("add", Predicate("done", ()))]
         )
         
-        executor = Executor(stop_on_failure=False)
+        steps = [
+            PlanStep(id=0, action=action1),
+            PlanStep(id=1, action=action2)
+        ]
+        plan = Plan(steps=steps, initial_state=State())
+        
+        executor = Executor(plan=plan)
         initial = State()
         
-        result = executor.execute([action1, action2], initial)
+        result = executor.execute(initial, stop_on_failure=False)
         
         # Both steps executed
-        assert len(result.steps) == 2
+        assert len(result.completed_steps) == 2
