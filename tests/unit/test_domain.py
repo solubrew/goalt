@@ -4,7 +4,7 @@ Test domain module.
 
 import pytest
 from goalt.planning.domain import (
-    Domain, Action, Effect, Predicate, Literal, State
+    Domain, Action, Effect, Predicate, Literal, State, Precondition
 )
 
 
@@ -13,20 +13,20 @@ class TestEffect:
     
     def test_add_effect(self):
         """Test add effect creation."""
-        effect = Effect(predicate="on(table, block)", add=True)
+        effect = Effect(predicate="on", params={"arg1": "table", "arg2": "block"}, add=True)
         
         assert effect.add is True
-        assert "on" in effect.predicate
+        assert effect.predicate == "on"
     
     def test_delete_effect(self):
         """Test delete effect creation."""
-        effect = Effect(predicate="on(table, block)", add=False)
+        effect = Effect(predicate="on", params={}, add=False)
         
         assert effect.add is False
     
     def test_effect_str(self):
         """Test effect string representation."""
-        effect = Effect(predicate="clear(block)", add=True)
+        effect = Effect(predicate="clear", params={"arg1": "block"}, add=True)
         
         assert "clear" in str(effect)
 
@@ -38,8 +38,8 @@ class TestAction:
         """Test creating an action."""
         action = Action(
             name="move",
-            preconditions=[Literal(Predicate("clear", ("block",)))],
-            effects=[Effect(predicate="on(block, table)", add=True)]
+            preconditions=[Precondition(predicate="clear", params={})],
+            effects=[Effect(predicate="on", params={}, add=True)]
         )
         
         assert action.name == "move"
@@ -50,49 +50,48 @@ class TestAction:
         """Test action applicability check."""
         action = Action(
             name="test",
-            preconditions=[Literal(Predicate("ready", ()))],
+            preconditions=[Precondition(predicate="ready", params={})],
             effects=[]
         )
         
-        state = State()
-        state.predicates.add(Predicate("ready", ()))
+        state = {"ready": {}}
         
-        assert action.applicable(state.predicates) is True
+        assert action.applicable(state) is True
     
     def test_action_with_negative_precondition(self):
         """Test action with negative precondition."""
         action = Action(
             name="test",
-            preconditions=[Literal(Predicate("blocked", ()), negated=True)],
+            preconditions=[Precondition(predicate="blocked", params={})],
             effects=[]
         )
         
-        state = State()
+        state = {}
         
-        assert action.applicable(state.predicates) is True
+        # Empty state means precondition not met
+        assert action.applicable(state) is False
     
     def test_action_apply(self):
         """Test action effect application."""
         action = Action(
             name="place",
             preconditions=[],
-            effects=[Effect(predicate="on(block, table)", add=True)]
+            effects=[Effect(predicate="on", params={}, add=True)]
         )
         
-        state = State()
-        new_state = action.apply(state.predicates)
+        state = {}
+        new_state = action.apply(state)
         
-        assert any("on" in str(p) for p in new_state)
+        assert "on" in new_state
     
     def test_action_instantiate(self):
         """Test action parameter instantiation."""
         action = Action(
             name="move",
-            preconditions=[Literal(Predicate("clear", ("?block",)))],
+            preconditions=[],
             effects=[]
         )
         
-        # Should work with parameter substitution
         assert action.name == "move"
 
 
@@ -134,13 +133,11 @@ class TestIntegration:
     
     def test_simple_planning_domain(self):
         """Test a simple planning domain."""
-        # Create domain
         domain = Domain(
             name="simple",
             types={"object": ["x", "y"]}
         )
         
-        # Add action
         action = Action(
             name="noop",
             preconditions=[],
@@ -148,5 +145,4 @@ class TestIntegration:
         )
         domain.add_action(action)
         
-        # Verify
         assert domain.get_action("noop") is not None

@@ -25,8 +25,8 @@ analysis:
       tests/e2e/test_e2e.py: 1770
       tests/integration/test_integration.py: 985
       tests/unit/test_core.py: 5649
-      tests/unit/test_domain.py: 11031
-      tests/unit/test_executor.py: 4208
+      tests/unit/test_domain.py: 4125
+      tests/unit/test_executor.py: 4964
       tests/unit/test_goap.py: 5520
       tests/unit/test_htn.py: 3126
       tests/unit/test_pddl.py: 4721
@@ -176,17 +176,17 @@ analysis:
         import_count: 3
         word_count: 401
       tests/unit/test_domain.py:
-        class_count: 7
-        file_size: 11031
+        class_count: 4
+        file_size: 4125
         function_count: 0
         import_count: 2
-        word_count: 866
+        word_count: 306
       tests/unit/test_executor.py:
         class_count: 3
-        file_size: 4208
+        file_size: 4964
         function_count: 0
-        import_count: 3
-        word_count: 296
+        import_count: 4
+        word_count: 354
       tests/unit/test_goap.py:
         class_count: 6
         file_size: 5520
@@ -225,14 +225,14 @@ dimensions:
     details:
       issues:
       - fix: Add entries to CHANGES.md for recent changes
-        rule: 'Low changelog coverage: 23%'
+        rule: 'Low changelog coverage: 21%'
         severity: high
         unmatched_commits:
+        - 'fc2c6b0 fix: rewrite test_executor.py and test_domain.py to '
         - '59e5176 Fix test: check plan method instead of max_iteration'
         - fa920ca Fix test imports to match actual API exports
         - f50a0f5 Fix syntax error in test_goap.py - missing GOAPActio
         - 7d429c6 Add conftest.py to fix test imports
-        - '874e9a1 fix: add pythonpath to pytest.ini for test imports'
       score: 20
       status: partial
     score: 20
@@ -448,13 +448,13 @@ dimensions:
       - file: goalt/planning/__init__.py
         module: goalt.planning.domain
         project: goalt
-      internal_imports: 39
+      internal_imports: 40
       internal_projects_used:
       - goalt
-      leverage_score: 32.77
+      leverage_score: 33.33
       score: 100
       status: pass
-      total_imports: 119
+      total_imports: 120
     score: 100
     status: pass
   documentation:
@@ -682,9 +682,9 @@ dimensions:
           line: 15
           type: float
           value: 10.0
-        rule: 'Magic numbers detected: 35'
+        rule: 'Magic numbers detected: 33'
         severity: medium
-      magic_number_count: 35
+      magic_number_count: 33
       score: 0
       status: fail
     score: 0
@@ -897,33 +897,33 @@ dimensions:
   type_annotations:
     details:
       annotated_functions: 148
-      annotation_percentage: 50.9
+      annotation_percentage: 54.4
       issues: []
       score: 100
       status: pass
-      total_functions: 291
+      total_functions: 272
     score: 100
     status: pass
   type_check_pyright:
     details:
       issues:
       - fix: Fix type errors
-        rule: 'Pyright errors: 78'
+        rule: 'Pyright errors: 79'
         severity: critical
-      score: 48.8
+      score: 48.4
       status: partial
-    score: 48.8
+    score: 48.4
     status: partial
   wrapper_antipattern:
     details:
       issues: []
       score: 100
       status: pass
-      total_functions: 291
+      total_functions: 272
       wrapper_count: 0
     score: 100
     status: pass
-overall_score: 80.09
+overall_score: 80.08
 project: goalt
 summary:
   failing: 2
@@ -931,7 +931,7 @@ summary:
   passing: 36
   total_dimensions: 46
 test_execution:
-  duration_seconds: 1.939906
+  duration_seconds: 1.925897
   project_score: 0.0
   report_file: /home/solubrew/.orin/workspace/projects/goalt/FALCON_TEST.yaml
   results:
@@ -947,7 +947,7 @@ test_execution:
   status_message: -10% penalty (0 tests ran)
   timestamp: ''
 versions:
-  project: 59e5176
+  project: fc2c6b0
   project_status: dirty
   project_uncommitted_changes: 1
   sasquatch: unknown
