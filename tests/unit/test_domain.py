@@ -50,11 +50,12 @@ class TestAction:
         """Test action applicability check."""
         action = Action(
             name="test",
-            preconditions=[Precondition(predicate="ready", params={})],
+            preconditions=[Precondition(predicate="ready", params={"x": 1})],
             effects=[]
         )
-        
-        state = {"ready": {}}
+
+        # State format: {predicate: {param: value}}
+        state = {"ready": {"x": 1}}
         
         assert action.applicable(state) is True
     

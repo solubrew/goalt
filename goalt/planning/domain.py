@@ -148,13 +148,14 @@ class Action:
     def applicable(self, state: dict[str, dict]) -> bool:
         """Check if all preconditions are met in the given state."""
         for pre in self.preconditions:
-            pred_state = state.get(pre.predicate, {})
+            pred_state = state.get(pre.predicate)
+            if pred_state is None:
+                return False  # Predicate doesn't exist
             if pre.params:
                 # Check parameter matching
                 if pred_state != pre.params:
                     return False
-            elif not pred_state:  # No params, just check existence
-                return False
+            # If no params, predicate exists (pred_state is not None), so continue
         return True
     
     def apply(self, state: dict[str, dict]) -> dict[str, dict]:

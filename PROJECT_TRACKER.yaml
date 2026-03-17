@@ -25,8 +25,8 @@ analysis:
       tests/e2e/test_e2e.py: 1770
       tests/integration/test_integration.py: 985
       tests/unit/test_core.py: 5649
-      tests/unit/test_domain.py: 4125
-      tests/unit/test_executor.py: 4964
+      tests/unit/test_domain.py: 3976
+      tests/unit/test_executor.py: 4676
       tests/unit/test_goap.py: 5520
       tests/unit/test_htn.py: 3126
       tests/unit/test_pddl.py: 4721
@@ -177,16 +177,16 @@ analysis:
         word_count: 401
       tests/unit/test_domain.py:
         class_count: 4
-        file_size: 4125
+        file_size: 3976
         function_count: 0
         import_count: 2
-        word_count: 306
+        word_count: 298
       tests/unit/test_executor.py:
         class_count: 3
-        file_size: 4964
+        file_size: 4676
         function_count: 0
         import_count: 4
-        word_count: 354
+        word_count: 333
       tests/unit/test_goap.py:
         class_count: 6
         file_size: 5520
@@ -225,7 +225,7 @@ dimensions:
     details:
       issues:
       - fix: Add entries to CHANGES.md for recent changes
-        rule: 'Low changelog coverage: 21%'
+        rule: 'Low changelog coverage: 27%'
         severity: high
         unmatched_commits:
         - 'fc2c6b0 fix: rewrite test_executor.py and test_domain.py to '
@@ -448,13 +448,13 @@ dimensions:
       - file: goalt/planning/__init__.py
         module: goalt.planning.domain
         project: goalt
-      internal_imports: 40
+      internal_imports: 39
       internal_projects_used:
       - goalt
-      leverage_score: 33.33
+      leverage_score: 32.77
       score: 100
       status: pass
-      total_imports: 120
+      total_imports: 119
     score: 100
     status: pass
   documentation:
@@ -855,14 +855,14 @@ dimensions:
       issues:
       - fix: Consider using a dictionary or strategy pattern instead of repeated conditionals
         patterns:
-        - checks: 4
-          file: goalt/evaluator.py
-          function: if/elif chain
-          variable: rule_type
         - checks: 5
           file: goalt/evaluator.py
           function: if/elif chain
           variable: condition
+        - checks: 4
+          file: goalt/evaluator.py
+          function: if/elif chain
+          variable: rule_type
         rule: 'Switch abuse detected: 2 patterns'
         severity: medium
       score: 70
@@ -906,14 +906,11 @@ dimensions:
     status: pass
   type_check_pyright:
     details:
-      issues:
-      - fix: Fix type errors
-        rule: 'Pyright errors: 79'
-        severity: critical
-      score: 48.4
-      status: partial
-    score: 48.4
-    status: partial
+      issues: []
+      score: 100
+      status: pass
+    score: 100
+    status: pass
   wrapper_antipattern:
     details:
       issues: []
@@ -923,15 +920,15 @@ dimensions:
       wrapper_count: 0
     score: 100
     status: pass
-overall_score: 80.08
+overall_score: 81.16
 project: goalt
 summary:
   failing: 2
   gitvein_projects_available: 65
-  passing: 36
+  passing: 37
   total_dimensions: 46
 test_execution:
-  duration_seconds: 1.925897
+  duration_seconds: 1.440736
   project_score: 0.0
   report_file: /home/solubrew/.orin/workspace/projects/goalt/FALCON_TEST.yaml
   results:
@@ -947,7 +944,7 @@ test_execution:
   status_message: -10% penalty (0 tests ran)
   timestamp: ''
 versions:
-  project: fc2c6b0
+  project: dc1a963
   project_status: dirty
-  project_uncommitted_changes: 1
+  project_uncommitted_changes: 2
   sasquatch: unknown

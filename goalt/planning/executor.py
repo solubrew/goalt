@@ -127,7 +127,8 @@ class Executor:
                         continue
             else:
                 # No callback, just apply effects
-                self.current_state = step.action.apply(self.current_state.predicates)
+                new_predicates = step.action.apply(self.current_state.predicates)
+                self.current_state.predicates = new_predicates
             
             # Run registered callback
             if step.action.name in self._step_callbacks:
