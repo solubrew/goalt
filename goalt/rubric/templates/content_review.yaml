@@ -1,0 +1,115 @@
+audio-content-review:
+  name: Audio Content Review
+  version: 1.0.0
+  rule_sets:
+    - content-review
+    - text-content-review
+  categories:
+    - name: Quality
+      weight: 0.2
+      criteria:
+        - name:
+          max_points:
+          description:
+content-review:
+  name: Content Review
+  version: 1.0.0
+  description:
+  categories:
+    - name: theme
+      weight: 0.1
+      criteria:
+        - name: existence
+          max_points: 3
+          description:
+        - name: consistency
+          max_points: 8
+          description:
+    - name: <[topic.n]>
+      weight:
+      criteria:
+        - name:
+          max_points:
+          description:
+    - name: coverage
+      weight:
+      criteria:
+        - name:
+          max_points:
+          description:
+dialog-content-review:
+  name: Dialog Content Review
+  version: 1.0.0
+  rule_sets:
+    - content-review
+    - text-content-review
+  categories:
+
+image-content-review:
+  name: Image Content Review
+  version: 1.0.0
+  rule_sets:
+    - content-review
+  categories:
+    - name: Color Palette
+      weight: 0.2
+      criteria:
+        - name:
+          max_points:
+          description:
+    - name: Contrast
+      weight: 0.2
+      criteria:
+        - name:
+          max_points:
+          description:
+    - name: Size
+      weight: 0.2
+      criteria:
+        - name:
+          max_points:
+          description:
+    - name: Quality
+      weight: 0.2
+      criteria:
+        - name:
+          max_points:
+          description:
+    - name: Resolution
+      weight: 0.2
+      criteria:
+        - name:
+          max_points:
+          description:
+    - name: Format
+      weight: 0.2
+      criteria:
+        - name:
+          max_points:
+          description:
+    - name: style
+      weight: 0.2
+      criteria:
+        - name:
+          max_points:
+          description:
+story-content-review:
+  name: Story Content Review
+  version: 1.0.0
+  rule_sets:
+    - content-review
+    - dialog-content-review
+    - text-content-review
+  categories:
+text-content-review:
+  name: Text Content Review
+  version: 1.0.0
+  categories:
+video-content-review:
+  name: Video Content Review
+  version: 1.0.0
+  rule_sets:
+    - content-review
+    - image-content-review
+    - story-content-review
+  categories:
