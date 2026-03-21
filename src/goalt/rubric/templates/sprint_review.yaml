@@ -1,0 +1,38 @@
+# Rubric: Sprint Review
+# For evaluating sprint goal completion
+
+rubric:
+  name: "Sprint Review"
+  version: "1.0"
+  description: "Quick assessment rubric for sprint retrospectives"
+  categories:
+    - name: "Sprint Goals"
+      weight: 0.7
+      subcategories:
+        - name: "Commitment"
+          criteria:
+            - name: "stories_completed"
+              max_points: 20
+              description: "User stories finished"
+            - name: "points_delivered"
+              max_points: 15
+              description: "Story points completed"
+        - name: "Quality"
+          criteria:
+            - name: "bugs_regression"
+              max_points: 10
+              description: "No new bugs introduced"
+            - name: "acceptance_criteria"
+              max_points: 15
+              description: "All AC met"
+    - name: "Team Health"
+      weight: 0.3
+      subcategories:
+        - name: "Process"
+          criteria:
+            - name: "communication"
+              max_points: 10
+              description: "Team communication effective"
+            - name: "collaboration"
+              max_points: 10
+              description: "Good pair programming / code review"

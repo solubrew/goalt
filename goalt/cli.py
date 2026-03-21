@@ -54,58 +54,46 @@ def rubric():
 
 
 @rubric.command()
-def load():
+@click.argument("path", type=click.Path(exists=True), required=False)
+def load(path):
     """Load a rubric from a YAML file."""
-    from goalt.rubric_cli import load
-    from click import Path as ClickPath
-    import click
-    path = click.prompt("Path to rubric YAML file", type=ClickPath(exists=True))
-    load.callback(path=click.Path(path), save=False)
+    from pathlib import Path
+    if not path:
+        path = click.prompt("Path to rubric YAML file", type=click.Path(exists=True))
+    from goalt.rubric_cli import rubric_load
+    rubric_load(path)
 
 
 @rubric.command()
 def list():
     """List available rubrics."""
-    from goalt.rubric.manager import RubricManager
-    manager = RubricManager()
-    all_rubrics = manager.list_all_rubrics()
-    click.echo("User rubrics:")
-    for name in all_rubrics["user"]:
-        click.echo(f"  - {name}")
-    click.echo("Installed rubrics:")
-    for name in all_rubrics["installed"]:
-        click.echo(f"  - {name}")
+    from goalt.rubric_cli import rubric_list
+    rubric_list()
 
 
 @rubric.command()
-def template():
+@click.option("--name", "-n", default="", help="Rubric name")
+@click.option("--output", "-o", default="", help="Output file path")
+def template(name, output):
     """Generate a rubric template."""
-    from goalt.rubric.models import Rubric
-    click.echo(Rubric.template())
+    from goalt.rubric_cli import rubric_template
+    rubric_template(name or "", output or "")
 
 
 @rubric.command()
 @click.argument("file", type=click.Path(exists=True))
 def validate(file):
     """Validate a rubric YAML file."""
-    from goalt.rubric.manager import RubricManager
-    manager = RubricManager()
-    is_valid, errors = manager.validate_yaml(file)
-    if is_valid:
-        click.secho("✓ Rubric is valid", fg="green")
-    else:
-        click.secho("✗ Rubric has errors:", fg="red")
-        for error in errors:
-            click.echo(f"  - {error}")
+    from goalt.rubric_cli import rubric_validate
+    rubric_validate(file)
 
 
 @rubric.command()
-@click.argument("rubric_name")
-@click.option("--interactive", "-i", is_flag=True, help="Interactive scoring mode")
-def score(rubric_name, interactive):
+@click.argument("name", required=False)
+def score(name):
     """Score against a rubric."""
-    from goalt.rubric_cli import score
-    score.callback(rubric_name=rubric_name, goal_id=None, antigoal_id=None, interactive=interactive)
+    from goalt.rubric_cli import rubric_score
+    rubric_score(name or "")
 
 
 # === Planners Module Commands ===

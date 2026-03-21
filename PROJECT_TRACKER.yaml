@@ -1,7 +1,7 @@
-agent: orin
+agent: arthr
 analysis:
   counts:
-    directories: 23
+    directories: 22
     file_sizes:
       goalt/__init__.py: 1521
       goalt/__main__.py: 100
@@ -12,8 +12,8 @@ analysis:
       goalt/loader.py: 6011
       goalt/planners/__init__.py: 464
       goalt/planning/__init__.py: 925
-      goalt/planning/domain.py: 7446
-      goalt/planning/executor.py: 7329
+      goalt/planning/domain.py: 7519
+      goalt/planning/executor.py: 7388
       goalt/planning/goap.py: 12669
       goalt/planning/htn.py: 9518
       goalt/planning/pddl.py: 13119
@@ -25,13 +25,13 @@ analysis:
       tests/e2e/test_e2e.py: 1770
       tests/integration/test_integration.py: 985
       tests/unit/test_core.py: 5649
-      tests/unit/test_domain.py: 3976
-      tests/unit/test_executor.py: 4676
+      tests/unit/test_domain.py: 4032
+      tests/unit/test_executor.py: 4022
       tests/unit/test_goap.py: 5520
       tests/unit/test_htn.py: 3126
       tests/unit/test_pddl.py: 4721
     files_by_type:
-      (no extension): 10
+      (no extension): 8
       .TAG: 2
       .ini: 1
       .json: 2
@@ -39,7 +39,6 @@ analysis:
       .pddl: 2
       .py: 27
       .toml: 1
-      .txt: 5
       .yaml: 19
       .yml: 1
     per_file:
@@ -99,16 +98,16 @@ analysis:
         word_count: 87
       goalt/planning/domain.py:
         class_count: 10
-        file_size: 7446
+        file_size: 7519
         function_count: 0
         import_count: 3
-        word_count: 788
+        word_count: 798
       goalt/planning/executor.py:
         class_count: 3
-        file_size: 7329
+        file_size: 7388
         function_count: 0
         import_count: 5
-        word_count: 533
+        word_count: 536
       goalt/planning/goap.py:
         class_count: 4
         file_size: 12669
@@ -177,16 +176,16 @@ analysis:
         word_count: 401
       tests/unit/test_domain.py:
         class_count: 4
-        file_size: 3976
+        file_size: 4032
         function_count: 0
         import_count: 2
-        word_count: 298
+        word_count: 306
       tests/unit/test_executor.py:
         class_count: 3
-        file_size: 4676
+        file_size: 4022
         function_count: 0
-        import_count: 4
-        word_count: 333
+        import_count: 5
+        word_count: 298
       tests/unit/test_goap.py:
         class_count: 6
         file_size: 5520
@@ -205,7 +204,10 @@ analysis:
         function_count: 0
         import_count: 4
         word_count: 369
-audit_date: '1773705617.148448'
+audit_date: '1773943244.1162152'
+coverage_penalty:
+  applied: true
+  message: -10% penalty (file-level coverage 40.0% < 60%)
 dimensions:
   agent_awareness:
     details:
@@ -225,7 +227,7 @@ dimensions:
     details:
       issues:
       - fix: Add entries to CHANGES.md for recent changes
-        rule: 'Low changelog coverage: 27%'
+        rule: 'Low changelog coverage: 31%'
         severity: high
         unmatched_commits:
         - 'fc2c6b0 fix: rewrite test_executor.py and test_domain.py to '
@@ -233,9 +235,9 @@ dimensions:
         - fa920ca Fix test imports to match actual API exports
         - f50a0f5 Fix syntax error in test_goap.py - missing GOAPActio
         - 7d429c6 Add conftest.py to fix test imports
-      score: 20
+      score: 40
       status: partial
-    score: 20
+    score: 40
     status: partial
   ci_cd_config:
     details:
@@ -308,9 +310,6 @@ dimensions:
           name: from dataclasses import asdict
           type: import_from
         - file: goalt/evaluator.py
-          name: from typing import Any
-          type: import_from
-        - file: goalt/evaluator.py
           name: from goalt.core import GoalDefinition
           type: import_from
         - file: goalt/evaluator.py
@@ -318,9 +317,6 @@ dimensions:
           type: import_from
         - file: goalt/loader.py
           name: from dataclasses import asdict
-          type: import_from
-        - file: goalt/loader.py
-          name: from typing import Any
           type: import_from
         - file: goalt/loader.py
           name: from goalt.sources import AXNSource
@@ -334,41 +330,29 @@ dimensions:
         - file: goalt/planning/goap.py
           name: from goalt.planning.domain import Precondition
           type: import_from
-        rule: 'Unused imports: 20'
+        - file: goalt/planning/goap.py
+          name: from goalt.planning.domain import Effect
+          type: import_from
+        - file: goalt/planning/goap.py
+          name: from goalt.planning.planner import PlanStep
+          type: import_from
+        rule: 'Unused imports: 14'
         severity: medium
       - fix: Remove or export unused functions
         items:
-        - file: goalt/cli.py
-          name: info
+        - file: goalt/planning/goap.py
+          name: create_game_goap_actions
           type: function
-        - file: goalt/cli.py
-          name: info
+        - file: goalt/planning/htn.py
+          name: create_robot_htn_domain
           type: function
-        - file: goalt/cli.py
-          name: list
+        - file: goalt/planning/pddl.py
+          name: parse_pddl_domain
           type: function
-        - file: goalt/cli.py
-          name: info
+        - file: goalt/planning/pddl.py
+          name: generate_pddl_files
           type: function
-        - file: goalt/cli.py
-          name: create
-          type: function
-        - file: goalt/cli.py
-          name: load
-          type: function
-        - file: goalt/cli.py
-          name: list
-          type: function
-        - file: goalt/cli.py
-          name: info
-          type: function
-        - file: goalt/cli.py
-          name: eval
-          type: function
-        - file: goalt/cli.py
-          name: measure
-          type: function
-        rule: 'Unused functions: 16'
+        rule: 'Unused functions: 4'
         severity: medium
       - fix: Remove or export unused classes
         items:
@@ -404,13 +388,13 @@ dimensions:
           type: class
         rule: 'Unused classes: 10'
         severity: medium
-      score: 52.0
+      score: 60.5
       status: partial
-      total_unused: 46
+      total_unused: 28
       unused_class_count: 10
-      unused_function_count: 16
-      unused_import_count: 20
-    score: 52.0
+      unused_function_count: 4
+      unused_import_count: 14
+    score: 60.5
     status: partial
   dependency_strategy:
     details:
@@ -448,13 +432,13 @@ dimensions:
       - file: goalt/planning/__init__.py
         module: goalt.planning.domain
         project: goalt
-      internal_imports: 39
+      internal_imports: 38
       internal_projects_used:
       - goalt
-      leverage_score: 32.77
+      leverage_score: 32.2
       score: 100
       status: pass
-      total_imports: 119
+      total_imports: 118
     score: 100
     status: pass
   documentation:
@@ -496,20 +480,16 @@ dimensions:
       - fix: Add these packages to [project.dependencies] in pyproject.toml
         packages:
         - click
-        - heapq
         - pytest
-        - yaml
-        rule: 'External dependencies not declared in pyproject.toml: 4 packages'
+        rule: 'External dependencies not declared in pyproject.toml: 2 packages'
         severity: critical
-      score: 40
+      score: 70
       status: partial
       undeclared_external:
       - click
-      - heapq
       - pytest
-      - yaml
-      used_external_count: 4
-    score: 40
+      used_external_count: 2
+    score: 70
     status: partial
   feature_envy:
     details:
@@ -589,7 +569,7 @@ dimensions:
         - GitPython (BSD-3-Clause)
         - ImageIO (BSD-2-Clause)
         - Jinja2 (BSD License)
-        rule: 'Non-MIT licenses: 318/579'
+        rule: 'Non-MIT licenses: 317/583'
         severity: high
       - fix: Verify license manually or remove dependency
         packages:
@@ -598,9 +578,9 @@ dimensions:
         - command-not-found
         - cupshelpers
         - distro-info
-        rule: 'Unknown licenses: 14/579'
+        rule: 'Unknown licenses: 16/583'
         severity: high
-      mit_percentage: 42.7
+      mit_percentage: 42.9
       score: 80
       status: pass
       tools_available:
@@ -647,7 +627,7 @@ dimensions:
           type: float
           value: 100.0
         - file: goalt/planning/executor.py
-          line: 205
+          line: 206
           type: float
           value: 100.0
         - file: goalt/sources/axn_source.py
@@ -824,7 +804,6 @@ dimensions:
       missing_dirs: []
       missing_files: []
       present_dirs:
-      - goalt.egg-info
       - examples
       - goalt
       - docs
@@ -872,16 +851,21 @@ dimensions:
     status: partial
   testing:
     details:
-      score: 100
+      coverage: 40.0
+      files_with_tests: 6
+      score: 90
       status: pass
       test_dir: tests
       test_file_count: 8
-    score: 100
+      total_source_files: 15
+    score: 90
     status: pass
   todo_tracking:
     details:
       issues: []
+      penalty: 0
       score: 100
+      sorted_todos: []
       status: pass
       todo_count: 0
     score: 100
@@ -897,11 +881,11 @@ dimensions:
   type_annotations:
     details:
       annotated_functions: 148
-      annotation_percentage: 54.4
+      annotation_percentage: 54.8
       issues: []
       score: 100
       status: pass
-      total_functions: 272
+      total_functions: 270
     score: 100
     status: pass
   type_check_pyright:
@@ -916,11 +900,11 @@ dimensions:
       issues: []
       score: 100
       status: pass
-      total_functions: 272
+      total_functions: 270
       wrapper_count: 0
     score: 100
     status: pass
-overall_score: 81.16
+overall_score: 71.53
 project: goalt
 summary:
   failing: 2
@@ -928,7 +912,7 @@ summary:
   passing: 37
   total_dimensions: 46
 test_execution:
-  duration_seconds: 1.440736
+  duration_seconds: 1.464874
   project_score: 0.0
   report_file: /home/solubrew/.orin/workspace/projects/goalt/FALCON_TEST.yaml
   results:
@@ -941,10 +925,10 @@ test_execution:
   score_threshold: 80.0
   should_run: true
   status: skipped
-  status_message: -10% penalty (0 tests ran)
+  status_message: -10% penalty (file-level coverage 40.0% < 60%)
   timestamp: ''
 versions:
-  project: dc1a963
+  project: 1764b8d
   project_status: dirty
-  project_uncommitted_changes: 2
+  project_uncommitted_changes: 1
   sasquatch: unknown
