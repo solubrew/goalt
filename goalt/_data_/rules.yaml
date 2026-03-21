@@ -1,0 +1,10 @@
+RULE_TYPES:
+  - "threshold":
+      type: "threshold"
+      condition: <[condition]>
+      value: <[value]>
+      message: <[message]>
+  - deadline:
+      type: "deadline"
+      datetime: <[datetime]>
+      message: <[message]>
