@@ -1,0 +1,104 @@
+# BlackAcres Content Review Rubric
+# Project: Farm History Vlog - animated farm animals discussing world history
+
+rubric:
+  name: BlackAcres Content Review
+  version: 1.0.0
+  description: Content review rubric for Farm History Vlog - animated farm animals discussing world history
+  categories:
+    - name: Theme
+      weight: 0.15
+      criteria:
+        - name: Theme Existence
+          max_points: 5
+          description: Clear central theme or historical topic is present
+        - name: Theme Consistency
+          max_points: 8
+          description: Theme is maintained throughout the content
+        - name: Historical Lens
+          max_points: 10
+          description: Current events/societal trends viewed through historical context
+
+    - name: Characters
+      weight: 0.20
+      criteria:
+        - name: Character Profiles
+          max_points: 8
+          description: Distinct animal characters with defined personalities
+        - name: Character Voice
+          max_points: 6
+          description: Each character has unique speaking style/voice
+        - name: Character Development
+          max_points: 6
+          description: Characters show growth or consistent behavior
+        - name: Farmer Character
+          max_points: 5
+          description: Farmer role is defined and integrated
+
+    - name: Content Structure
+      weight: 0.15
+      criteria:
+        - name: Episode Structure
+          max_points: 8
+          description: Clear beginning, middle, end structure
+        - name: Pacing
+          max_points: 6
+          description: Content flows at appropriate pace
+        - name: Segment Organization
+          max_points: 5
+          description: Content is organized into clear segments/topics
+
+    - name: Historical Accuracy
+      weight: 0.15
+      criteria:
+        - name: Factual Correctness
+          max_points: 10
+          description: Historical facts are accurate
+        - name: Context Accuracy
+          max_points: 8
+          description: Historical context is appropriate
+        - name: Source Attribution
+          max_points: 5
+          description: Sources are referenced or implied
+
+    - name: Production Quality
+      weight: 0.15
+      criteria:
+        - name: Audio Quality
+          max_points: 6
+          description: Clear audio, good volume levels
+        - name: Animation Quality
+          max_points: 6
+          description: Animation is smooth and visually appealing
+        - name: Visual Consistency
+          max_points: 5
+          description: Consistent visual style throughout
+        - name: Technical Execution
+          max_points: 5
+          description: No technical issues (glitches, sync problems)
+
+    - name: Engagement
+      weight: 0.10
+      criteria:
+        - name: Audience Appeal
+          max_points: 8
+          description: Content is engaging and interesting
+        - name: Educational Value
+          max_points: 7
+          description: Viewers learn something new
+        - name: Entertainment Value
+          max_points: 5
+          description: Content is fun and enjoyable
+
+    - name: Non-Book Focus
+      weight: 0.10
+      criteria:
+        - name: Not Book Review
+          max_points: 10
+          description: Content is NOT focused on book reviews
+        - name: Vlog Format
+          max_points: 8
+          description: Follows vlog/discussion format
+        - name: Multi-Topic Coverage
+          max_points: 5
+          description: Covers various historical topics beyond books
