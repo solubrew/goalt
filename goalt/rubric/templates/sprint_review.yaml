@@ -1,0 +1,32 @@
+rubric:
+  name: "Sprint Review"
+  version: "1.0"
+  description: "Rubric for evaluating sprint goal achievement"
+  categories:
+    - name: "Goal Achievement"
+      weight: 0.7
+      subcategories:
+        - name: "Delivery"
+          criteria:
+            - name: "Stories completed"
+              max_points: 20
+              description: "Number of user stories completed"
+            - name: "Story points delivered"
+              max_points: 15
+              description: "Story points velocity"
+        - name: "Quality"
+          criteria:
+            - name: "Code review passed"
+              max_points: 10
+              description: "All PRs passed review"
+            - name: "No critical bugs"
+              max_points: 10
+              description: "No critical or blocker bugs in sprint"
+    - name: "Antigoal Compliance"
+      weight: 0.3
+      subcategories:
+        - name: "Technical Debt"
+          criteria:
+            - name: "Debt not increased"
+              max_points: 15
+              description: "Technical debt ratio maintained or improved"

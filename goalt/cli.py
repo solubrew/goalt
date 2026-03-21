@@ -46,6 +46,56 @@ def info():
     click.echo(f"GoaLT Core v{__version__}")
 
 
+# === Rubric Module Commands ===
+@main.group()
+def rubric():
+    """Rubric module commands."""
+    pass
+
+
+@rubric.command()
+@click.argument("path", type=click.Path(exists=True), required=False)
+def load(path):
+    """Load a rubric from a YAML file."""
+    from pathlib import Path
+    if not path:
+        path = click.prompt("Path to rubric YAML file", type=click.Path(exists=True))
+    from goalt.rubric_cli import rubric_load
+    rubric_load(path)
+
+
+@rubric.command()
+def list():
+    """List available rubrics."""
+    from goalt.rubric_cli import rubric_list
+    rubric_list()
+
+
+@rubric.command()
+@click.option("--name", "-n", default="", help="Rubric name")
+@click.option("--output", "-o", default="", help="Output file path")
+def template(name, output):
+    """Generate a rubric template."""
+    from goalt.rubric_cli import rubric_template
+    rubric_template(name or "", output or "")
+
+
+@rubric.command()
+@click.argument("file", type=click.Path(exists=True))
+def validate(file):
+    """Validate a rubric YAML file."""
+    from goalt.rubric_cli import rubric_validate
+    rubric_validate(file)
+
+
+@rubric.command()
+@click.argument("name", required=False)
+def score(name):
+    """Score against a rubric."""
+    from goalt.rubric_cli import rubric_score
+    rubric_score(name or "")
+
+
 # === Planners Module Commands ===
 @main.group()
 def planners():

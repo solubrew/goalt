@@ -1,0 +1,55 @@
+# Rubric: Performance Review
+# A balanced rubric for evaluating goals and antigoals
+
+rubric:
+  name: "Performance Review"
+  version: "1.0"
+  description: "Standard rubric for evaluating project performance with balanced goals and antigoals"
+  categories:
+    - name: "Goal Achievement"
+      weight: 0.6
+      subcategories:
+        - name: "Delivery"
+          criteria:
+            - name: "on_time_delivery"
+              max_points: 10
+              description: "Delivered on or before deadline"
+            - name: "requirement_fit"
+              max_points: 10
+              description: "Meets all stated requirements"
+            - name: "scope_completion"
+              max_points: 10
+              description: "Full scope delivered"
+        - name: "Quality"
+          criteria:
+            - name: "code_quality"
+              max_points: 10
+              description: "Clean, maintainable code structure"
+            - name: "test_coverage"
+              max_points: 10
+              description: "Adequate test coverage"
+            - name: "documentation"
+              max_points: 5
+              description: "Code and API documentation"
+    - name: "Antigoal Mitigation"
+      weight: 0.4
+      subcategories:
+        - name: "Risk Reduction"
+          criteria:
+            - name: "dead_code_eliminated"
+              max_points: 10
+              description: "No unnecessary code present"
+            - name: "tech_debt_addressed"
+              max_points: 10
+              description: "Technical debt minimized or reduced"
+            - name: "security_issues_fixed"
+              max_points: 10
+              description: "Security vulnerabilities addressed"
+        - name: "Negative Pattern Avoidance"
+          criteria:
+            - name: "copy_paste_reduced"
+              max_points: 10
+              description: "Minimized duplicated code"
+            - name: "complexity_controlled"
+              max_points: 10
+              description: "Cyclomatic complexity under threshold"
