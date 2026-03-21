@@ -1,0 +1,49 @@
+rubric:
+  name: "Performance Review"
+  version: "1.0"
+  description: "Standard rubric for evaluating goal and antigoal performance"
+  categories:
+    - name: "Goals"
+      weight: 0.6
+      subcategories:
+        - name: "Completion"
+          criteria:
+            - name: "On-time delivery"
+              max_points: 10
+              description: "Goal was completed by the deadline"
+            - name: "Full completion"
+              max_points: 10
+              description: "All planned work was completed"
+            - name: "Milestone progress"
+              max_points: 5
+              description: "Progress on intermediate milestones"
+        - name: "Quality"
+          criteria:
+            - name: "Work quality"
+              max_points: 10
+              description: "Quality of delivered work"
+            - name: "Documentation"
+              max_points: 5
+              description: "Proper documentation provided"
+            - name: "Testing"
+              max_points: 5
+              description: "Adequate test coverage"
+    - name: "Antigoals"
+      weight: 0.4
+      subcategories:
+        - name: "Avoidance Success"
+          criteria:
+            - name: "No regressions introduced"
+              max_points: 10
+              description: "No functional regressions in existing code"
+            - name: "No security issues"
+              max_points: 10
+              description: "No security vulnerabilities introduced"
+            - name: "No performance degradation"
+              max_points: 5
+              description: "No significant performance issues"
+        - name: "Risk Mitigation"
+          criteria:
+            - name: "Identified risks addressed"
+              max_points: 10
+              description: "Known risks were properly mitigated"

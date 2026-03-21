@@ -1,0 +1,38 @@
+rubric:
+  name: "QCT Review"
+  version: "1.0"
+  description: "Quality, Cost, Time review rubric"
+  categories:
+    - name: "Quality"
+      weight: 0.4
+      subcategories:
+        - name: "Standards"
+          criteria:
+            - name: "Code quality score"
+              max_points: 10
+              description: "Automated code quality metrics"
+            - name: "Test coverage"
+              max_points: 10
+              description: "Unit and integration test coverage percentage"
+    - name: "Cost"
+      weight: 0.3
+      subcategories:
+        - name: "Budget"
+          criteria:
+            - name: "Budget adherence"
+              max_points: 15
+              description: "Actual vs planned spending"
+            - name: "Resource efficiency"
+              max_points: 10
+              description: "Team utilization efficiency"
+    - name: "Time"
+      weight: 0.3
+      subcategories:
+        - name: "Schedule"
+          criteria:
+            - name: "On-time delivery"
+              max_points: 15
+              description: "Milestone and deadline adherence"
+            - name: "Predictability"
+              max_points: 10
+              description: "Estimate accuracy over last 3 sprints"
