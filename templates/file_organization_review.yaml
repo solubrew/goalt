@@ -1,0 +1,20 @@
+project-file-system-review:
+  name:
+  version:
+  rule_sets:
+  categories:
+workspace-file-system-review:
+  name:
+  version:
+  rule_sets:
+  categories:
+agent-file-system-review:
+  name:
+  version:
+  rule_sets:
+  categories:
+system-file-system-review:
+  name:
+  version:
+  rule_sets:
+  categories:

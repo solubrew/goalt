@@ -1,0 +1,13 @@
+style-guide:
+  name: Style Guide
+  version: 1.0.0
+  description: Style Guide
+  rule_sets:
+    - style-guide
+  categories:
+    - name: Quality
+      weight: 0.2
+      criteria:
+        - name:
+          max_points:
+          description:
