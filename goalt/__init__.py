@@ -12,8 +12,25 @@ Planning Module:
 
 __version__ = "0.1.0"
 
-# Core exports
-from goalt.core import Goal, GoalDefinition, GoalStatus, Measurement
+# Core exports - Goal models
+from goalt.goalt import (
+    Goal,
+    GoalDefinition,
+    GoalStatus,
+    Measurement,
+    ProcessBoundary,
+    AntiGoalDefinition,
+    AntiGoal,
+)
+
+# Evaluator exports
+from goalt.evaluator import GoalEvaluator, EvaluationResult, generate_report
+
+# Manager exports
+from goalt.manager import GoalManager, create_goal_manager
+
+# Loader exports
+from goalt.loader import load_goal_from_yaml, load_goals_from_directory
 
 # Planning exports
 from goalt.planning import (
@@ -41,12 +58,26 @@ from goalt.planning import (
 )
 
 __all__ = [
-    # Core
+    # Version
+    "__version__",
+    # Core - Goal models
     "Goal",
     "GoalDefinition",
     "GoalStatus",
     "Measurement",
-    "__version__",
+    "ProcessBoundary",
+    "AntiGoalDefinition",
+    "AntiGoal",
+    # Evaluator
+    "GoalEvaluator",
+    "EvaluationResult",
+    "generate_report",
+    # Manager
+    "GoalManager",
+    "create_goal_manager",
+    # Loader
+    "load_goal_from_yaml",
+    "load_goals_from_directory",
     # Planning - Domain
     "Domain",
     "Action",

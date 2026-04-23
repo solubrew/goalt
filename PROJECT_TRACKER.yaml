@@ -310,10 +310,10 @@ dimensions:
           name: from dataclasses import asdict
           type: import_from
         - file: goalt/evaluator.py
-          name: from goalt.core import GoalDefinition
+          name: from goalt.goalt import GoalDefinition
           type: import_from
         - file: goalt/evaluator.py
-          name: from goalt.core import Measurement
+          name: from goalt.goalt import Measurement
           type: import_from
         - file: goalt/loader.py
           name: from dataclasses import asdict
@@ -406,16 +406,16 @@ dimensions:
         module: goalt.cli
         project: goalt
       - file: goalt/__init__.py
-        module: goalt.core
+        module: goalt.goalt
         project: goalt
       - file: goalt/__init__.py
-        module: goalt.core
+        module: goalt.goalt
         project: goalt
       - file: goalt/__init__.py
-        module: goalt.core
+        module: goalt.goalt
         project: goalt
       - file: goalt/__init__.py
-        module: goalt.core
+        module: goalt.goalt
         project: goalt
       - file: goalt/planning/__init__.py
         module: goalt.planning.domain
