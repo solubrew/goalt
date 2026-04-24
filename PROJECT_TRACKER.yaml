@@ -288,7 +288,7 @@ dimensions:
     status: pass
   configuration:
     details:
-      config_file: config.yaml
+      config_file: goalt.yaml
       score: 100
       status: pass
     score: 100
@@ -817,7 +817,7 @@ dimensions:
       - pyproject.toml
       - STATE.md
       - CONTRIBUTING.md
-      - config.yaml
+      - goalt.yaml
       - pytest.ini
       - README.md
       - mkdocs.yml
