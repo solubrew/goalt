@@ -2,9 +2,7 @@
 Unit tests for goalt core module.
 """
 
-import pytest
-from datetime import datetime
-from goalt.goalt import Goal, GoalDefinition, Measurement, GoalStatus
+from goalt.goals.goals import Goal, GoalDefinition, Measurement, GoalStatus
 
 
 class TestMeasurement:

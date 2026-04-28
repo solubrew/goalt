@@ -16,6 +16,9 @@
 # ======================================Standard Library Modules======================================================||
 from os.path import abspath, dirname, join
 import datetime as dt
+from dataclasses import dataclass, field
+from typing import Any, Callable
+from enum import Enum
 
 # ======================================3rd Party Library Modules=====================================================||
 
@@ -30,11 +33,6 @@ logma = Logma(__name__)
 
 # ====================================================================================================================||
 pxcfg = join(here, "_data_", ".yaml")
-
-
-from dataclasses import dataclass, field
-from typing import Any, Callable
-from enum import Enum
 
 
 class TruthValue(Enum):

@@ -13,7 +13,7 @@ Planning Module:
 __version__ = "0.1.0"
 
 # Core exports - Goal models
-from goalt.goalt import (
+from goalt.goals.goals import (
     Goal,
     GoalDefinition,
     GoalStatus,
@@ -24,10 +24,10 @@ from goalt.goalt import (
 )
 
 # Evaluator exports
-from goalt.evaluator import GoalEvaluator, EvaluationResult, generate_report
+from goalt.evaluation.evaluator import GoalEvaluator, EvaluationResult, generate_report
 
 # Manager exports
-from goalt.manager import GoalManager, create_goal_manager
+from goalt.goals.manager import GoalManager, create_goal_manager
 
 # Loader exports
 from goalt.loader import load_goal_from_yaml, load_goals_from_directory

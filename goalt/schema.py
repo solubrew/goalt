@@ -1,22 +1,115 @@
+# @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@||
 """
-YAML Goal Loader for GoaLT.
-
-Loads goal definitions from YAML files and converts them to Goal objects.
-Supports both manual measurements and automated sources like AXN.
+---
+<(META)>:
+        docid:
+        name:
+        description: >
+        version: 0.0.0.0.0.0
+        authority: filesystem
+        security: seclvl2
+        <(WT)>: -32
 """
 
-import logging
+# -*- coding: utf-8 -*
+# ======================================Standard Library Modules======================================================||
+from os.path import dirname, join
+from enum import Enum
 import yaml
-from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from goalt.goalt import Goal, GoalDefinition, GoalStatus, Measurement
+# ======================================3rd Party Library Modules=====================================================||
+
+# ======================================Solutions Brewer Library Modules==============================================||
+from kahndor import kahndor
+from kahndor.logma import Logma
+from goalt.goals.goals import Goal, GoalDefinition, GoalStatus, Measurement
 from goalt.sources import AXNSource, create_axn_source
 
-# Configure logging
-logger = logging.getLogger(__name__)
+# ====================================================================================================================||
+here = join(dirname(__file__), "")  # ||
+log = True
+logma = Logma(__name__)
+
+# ====================================================================================================================||
+pxcfg = join(here, "_data_", ".yaml")
+
+
+class GoalStatus(Enum):
+    """Status of a goal."""
+
+    DRAFT = "draft"
+    ACTIVE = "active"
+    ACHIEVED = "achieved"
+    FAILED = "failed"
+    ABANDONED = "abandoned"
+
+
+class TaskStatus(Enum):
+    """Status of a task."""
+
+    DRAFT = "draft"
+    ACTIVE = "active"
+    COMPLETED = "completed"
+    FAILED = "failed"
+
+
+@dataclass
+class GoalConfig:
+    """Configuration for a task goal."""
+
+    task_id: str
+    task_name: str
+    target_value: float
+    unit: str
+    metric_type: str = TaskMetricType.ITERATIONS
+    rules: list[dict] = field(default_factory=list)
+    deadline: Optional[str] = None
+    evaluation_logic: str = "and"
+    pass_if_no_measurements: bool = True
+    task: Any
+    goal_name: str = ""
+    goal_description: str = ""
+    rules: list[dict] = field(default_factory=list)
+    evaluation_logic: str = "and"
+
+    def to_goal_definition(self) -> GoalDefinition:
+        """Convert to GoaLT GoalDefinition."""
+        return GoalDefinition(
+            name=self.task_name,
+            description=f"Goal for task {self.task_id}",
+            target_value=self.target_value,
+            unit=self.unit,
+            rules=self.rules,
+            evaluation_logic=self.evaluation_logic,
+            pass_if_no_measurements=self.pass_if_no_measurements,
+        )
+
+    def __post_init__(self):
+        if not self.goal_name:
+            self.goal_name = f"goal_{self.task.aid}"
+        if not self.goal_description:
+            self.goal_description = f"Goal for task {self.task.name}"
+
+
+@dataclass
+class AntiGoalConfig:
+    """Configuration for an AXN task anti-goal."""
+
+    task: Any
+    antigoal_name: str = ""
+    antigoal_description: str = ""
+    max_variance: float = -1.0  # Use -1 as sentinel (not a valid variance)
+    max_complexity: int = 10
+    penalty_per_violation: float = 1.0
+
+    def __post_init__(self):
+        if not self.antigoal_name:
+            self.antigoal_name = f"antigoal_{self.task.aid}"
+        if not self.antigoal_description:
+            self.antigoal_description = f"Avoid failure for: {self.task.name}"
 
 
 class GoalLoadError(Exception):
@@ -210,10 +303,6 @@ evaluation:
   logic: "and"  # or "or" - how to combine multiple rules
   pass_if_no_measurements: false
 """
+# ====================================================================================================================||
 
-__all__ = [
-    "GoalLoadError",
-    "load_goal_from_yaml",
-    "load_goals_from_directory",
-    "GOAL_SCHEMA",
-]
+# @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@||

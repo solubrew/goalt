@@ -1,9 +1,29 @@
 """Interactive rubric scorer."""
 
+# @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@||
+"""
+---
+<(META)>:
+	docid:
+	name:
+	description: >
+	version: 0.0.0.0.0.0
+	authority: filesystem
+	security: seclvl2
+	<(WT)>: -32
+"""
+# -*- coding: utf-8 -*
+# ======================================Standard Library Modules======================================================||
+from os.path import abspath, dirname, join
+import datetime as dt
 from typing import Optional
 
+# ======================================3rd Party Library Modules=====================================================||
 import typer
 
+# ======================================Solutions Brewer Library Modules==============================================||
+from kahndor import kahndor
+from kahndor.logma import Logma
 from goalt.rubric.models import (
     Rubric,
     RubricScore,
@@ -11,6 +31,14 @@ from goalt.rubric.models import (
     SubCategoryScore,
     CriterionScore,
 )
+
+# ====================================================================================================================||
+here = join(dirname(__file__), "")  # ||
+log = True
+logma = Logma(__name__)
+
+# ====================================================================================================================||
+pxcfg = join(here, "_data_", ".yaml")
 
 
 class InteractiveScorer:
@@ -46,7 +74,9 @@ class InteractiveScorer:
                 )
                 subcategory_scores.append(subcategory_score)
 
-                typer.echo(f"  Subtotal: {subcategory_score.total_points}/{subcategory_score.max_points}")
+                typer.echo(
+                    f"  Subtotal: {subcategory_score.total_points}/{subcategory_score.max_points}"
+                )
 
             category_score = CategoryScore(
                 category=category,
@@ -58,7 +88,9 @@ class InteractiveScorer:
 
         # Get overall notes
         typer.echo("\n" + "-" * 50)
-        notes = typer.prompt("Overall notes (optional, press Enter to skip)", default="")
+        notes = typer.prompt(
+            "Overall notes (optional, press Enter to skip)", default=""
+        )
 
         return RubricScore(
             rubric=self.rubric,
@@ -66,9 +98,7 @@ class InteractiveScorer:
             notes=notes,
         )
 
-    def _prompt_criterion(
-        self, criterion, subcategory
-    ) -> CriterionScore:
+    def _prompt_criterion(self, criterion, subcategory) -> CriterionScore:
         """Prompt for a single criterion score."""
         typer.echo(f"\n    {criterion.name}")
         if criterion.description:
@@ -98,3 +128,8 @@ class InteractiveScorer:
             points=points,
             notes=notes,
         )
+
+
+# ====================================================================================================================||
+
+# @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@||

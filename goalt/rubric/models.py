@@ -1,9 +1,39 @@
 """Rubric models for evaluating goals and antigoals."""
 
+# @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@||
+"""
+---
+<(META)>:
+	docid:
+	name:
+	description: >
+	version: 0.0.0.0.0.0
+	authority: filesystem
+	security: seclvl2
+	<(WT)>: -32
+"""
+# -*- coding: utf-8 -*
+# ======================================Standard Library Modules======================================================||
+from os.path import abspath, dirname, join
+import datetime as dt
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 import yaml
+
+# ======================================3rd Party Library Modules=====================================================||
+
+# ======================================Solutions Brewer Library Modules==============================================||
+from kahndor import kahndor
+from kahndor.logma import Logma
+
+# ====================================================================================================================||
+here = join(dirname(__file__), "")  # ||
+log = True
+logma = Logma(__name__)
+
+# ====================================================================================================================||
+pxcfg = join(here, "_data_", ".yaml")
 
 
 @dataclass
@@ -147,9 +177,7 @@ class Rubric:
 
         total_weight = sum(c.weight for c in self.categories)
         if self.categories and abs(total_weight - 1.0) > 0.001:
-            errors.append(
-                f"Category weights must sum to 1.0, got {total_weight}"
-            )
+            errors.append(f"Category weights must sum to 1.0, got {total_weight}")
 
         for i, cat in enumerate(self.categories):
             if not cat.name:
@@ -174,7 +202,7 @@ class Rubric:
     @staticmethod
     def template() -> str:
         """Generate a template YAML rubric."""
-        return '''rubric:
+        return """rubric:
   name: "My Rubric"
   version: "1.0"
   description: "Description of what this rubric evaluates"
@@ -209,7 +237,7 @@ class Rubric:
             - name: "No security issues"
               max_points: 10
               description: "No security vulnerabilities"
-'''
+"""
 
 
 @dataclass
@@ -325,3 +353,8 @@ class RubricScore:
             ],
             "notes": self.notes,
         }
+
+
+# ====================================================================================================================||
+
+# @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@||

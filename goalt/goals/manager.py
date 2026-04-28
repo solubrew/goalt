@@ -2,24 +2,30 @@
 """
 ---
 <(META)>:
-    docid:
-    name: GoaLT Goal Manager for Sasquatch
-    description: >
-        Full GoaLT integration for goal setting, anti-goals, and boundary behavior
+        docid:
+        name:
+        description: >
+            Full GoaLT integration for goal setting, anti-goals, and boundary behavior
         Provides proactive intelligence for deployment compliance
-    version: 1.0.0
-    authority: filesystem
-    security: seclvl2
-    <(WT)>: -32
+        version: 0.0.0.0.0.0
+        authority: filesystem
+        security: seclvl2
+        <(WT)>: -32
 """
 
+# -*- coding: utf-8 -*
+# ======================================Standard Library Modules======================================================||
 from __future__ import annotations
-
+from os.path import dirname, join
 import datetime as dt
-from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from goalt.goalt import (
+# ======================================3rd Party Library Modules=====================================================||
+
+# ======================================Solutions Brewer Library Modules==============================================||
+from kahndor import kahndor
+from kahndor.logma import Logma
+from goalt.goals.goals import (
     Goal,
     GoalDefinition,
     GoalStatus,
@@ -28,6 +34,110 @@ from goalt.goalt import (
     AntiGoalDefinition,
     AntiGoal,
 )
+
+# ====================================================================================================================||
+here = join(dirname(__file__), "")  # ||
+log = True
+logma = Logma(__name__)
+
+# ====================================================================================================================||
+pxcfg = join(here, "../_data_", ".yaml")
+
+
+class AXNGoalManager:
+    """Manager for AXN task goals and anti-goals."""
+
+    def __init__(self):
+        if not GOALT_AVAILABLE:
+            raise ImportError("goalt package is required")
+
+        self.task_goals: dict[str, AXNTaskGoal] = {}
+        self.task_antigoals: dict[str, AXNTaskAntiGoal] = {}
+
+    def add_task_goal(
+        self,
+        task: Any,
+        goal_name: str = "",
+        rules: list[dict] = None,
+    ) -> AXNTaskGoal:
+        """Add a goal for a task."""
+        config = AXNTaskGoalConfig(
+            task=task,
+            goal_name=goal_name,
+            rules=rules or [],
+        )
+        goal = AXNTaskGoal(config)
+        self.task_goals[task.aid] = goal
+        return goal
+
+    def add_task_antigoal(
+        self,
+        task: Any,
+        max_variance: float = 0.25,
+        max_complexity: int = 10,
+    ) -> AXNTaskAntiGoal:
+        """Add an anti-goal for a task."""
+        config = AXNTaskAntiGoalConfig(
+            task=task,
+            max_variance=max_variance,
+            max_complexity=max_complexity,
+        )
+        antigoal = AXNTaskAntiGoal(config)
+        self.task_antigoals[task.aid] = antigoal
+        return antigoal
+
+    def get_task_goal(self, task_id: str) -> AXNTaskGoal | None:
+        """Get goal for a task."""
+        return self.task_goals.get(task_id)
+
+    def evaluate_task(self, task_id: str) -> dict:
+        """Evaluate a specific task."""
+        result = {"task_id": task_id}
+
+        if task_id in self.task_goals:
+            goal = self.task_goals[task_id]
+            evaluation = goal.evaluate()
+            result["goal"] = {
+                "overall_result": evaluation.overall_result.value,
+                "current_value": evaluation.current_value,
+                "progress_percent": evaluation.progress_percent,
+            }
+
+        if task_id in self.task_antigoals:
+            antigoal = self.task_antigoals[task_id]
+            result["antigoal_result"] = antigoal.evaluate()
+
+        return result
+
+    def evaluate_all(self) -> dict:
+        """Evaluate all tasks."""
+        total = len(self.task_goals)
+        passed = 0
+        failed = 0
+        antigoal_results = []
+
+        for task_id, goal in self.task_goals.items():
+            evaluation = goal.evaluate()
+            if evaluation.overall_result == EvaluationResult.PASSED:
+                passed += 1
+            else:
+                failed += 1
+
+        for task_id, antigoal in self.task_antigoals.items():
+            antigoal_results.append(
+                {
+                    "task_id": task_id,
+                    **antigoal.evaluate(),
+                }
+            )
+
+        return {
+            "total_tasks": total,
+            "goals_passed": passed,
+            "goals_failed": failed,
+            "success_rate": (passed / total * 100) if total > 0 else 0,
+            "antigoal_results": antigoal_results,
+        }
 
 
 class GoalManager:
@@ -571,4 +681,5 @@ def create_goal_manager(preset: str = "default") -> GoalManager:
 
 
 # ====================================================================================================================||
+
 # @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@||

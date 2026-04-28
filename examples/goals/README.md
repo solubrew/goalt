@@ -11,7 +11,7 @@ This directory contains example goal YAML files that measure AXN task completion
 
 ```python
 from goalt.loader import load_goal_from_yaml
-from goalt.evaluator import generate_report
+from goalt.evaluation.evaluator import generate_report
 
 # Load a goal
 goal = load_goal_from_yaml('examples/goals/axn_success.yaml')

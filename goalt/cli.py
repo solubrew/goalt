@@ -5,10 +5,6 @@ CLI entry point for GoaLT.
 import click
 import logging
 from datetime import datetime
-from pathlib import Path
-
-from goalt.rubric import Rubric
-from goalt.rubric.manager import RubricManager
 
 logger = logging.getLogger(__name__)
 
@@ -266,7 +262,6 @@ def score(rubric_name, goal, antigoal, interactive):
 @click.option("--force", "-f", is_flag=True, help="Skip confirmation")
 def delete(name, force):
     """Delete a user rubric."""
-    from pathlib import Path
     from goalt.rubric.manager import RubricManager
 
     manager = RubricManager()
@@ -399,7 +394,7 @@ def evaluator():
 def eval(goal_path: str):
     """Evaluate a goal and generate a report."""
     from goalt.loader import load_goal_from_yaml
-    from goalt.evaluator import generate_report
+    from goalt.evaluation.evaluator import generate_report
 
     goal = load_goal_from_yaml(goal_path)
     report = generate_report([goal])
