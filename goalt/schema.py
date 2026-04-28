@@ -19,13 +19,14 @@ import yaml
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+from dataclasses import dataclass, field
 
 # ======================================3rd Party Library Modules=====================================================||
 
 # ======================================Solutions Brewer Library Modules==============================================||
 from kahndor import kahndor
 from kahndor.logma import Logma
-from goalt.goals.goals import Goal, GoalDefinition, GoalStatus, Measurement
+from goalt.goals.goals import Goal, GoalDefinition, Measurement
 from goalt.sources import AXNSource, create_axn_source
 
 # ====================================================================================================================||
@@ -37,23 +38,27 @@ logma = Logma(__name__)
 pxcfg = join(here, "_data_", ".yaml")
 
 
-class GoalStatus(Enum):
-    """Status of a goal."""
+@dataclass
+class AntiGoalConfig:
+    """Configuration for an AXN task anti-goal."""
 
-    DRAFT = "draft"
-    ACTIVE = "active"
-    ACHIEVED = "achieved"
-    FAILED = "failed"
-    ABANDONED = "abandoned"
+    task: Any
+    antigoal_name: str = ""
+    antigoal_description: str = ""
+    max_variance: float = -1.0  # Use -1 as sentinel (not a valid variance)
+    max_complexity: int = 10
+    penalty_per_violation: float = 1.0
+
+    def __post_init__(self):
+        if not self.antigoal_name:
+            self.antigoal_name = f"antigoal_{self.task.aid}"
+        if not self.antigoal_description:
+            self.antigoal_description = f"Avoid failure for: {self.task.name}"
 
 
-class TaskStatus(Enum):
-    """Status of a task."""
-
-    DRAFT = "draft"
-    ACTIVE = "active"
-    COMPLETED = "completed"
-    FAILED = "failed"
+@dataclass
+class AntiGoalStatus(Enum):
+    """Status of an anti-goal."""
 
 
 @dataclass
@@ -94,34 +99,20 @@ class GoalConfig:
             self.goal_description = f"Goal for task {self.task.name}"
 
 
-@dataclass
-class AntiGoalConfig:
-    """Configuration for an AXN task anti-goal."""
+class GoalStatus(Enum):
+    """Status of a goal."""
 
-    task: Any
-    antigoal_name: str = ""
-    antigoal_description: str = ""
-    max_variance: float = -1.0  # Use -1 as sentinel (not a valid variance)
-    max_complexity: int = 10
-    penalty_per_violation: float = 1.0
-
-    def __post_init__(self):
-        if not self.antigoal_name:
-            self.antigoal_name = f"antigoal_{self.task.aid}"
-        if not self.antigoal_description:
-            self.antigoal_description = f"Avoid failure for: {self.task.name}"
+    DRAFT = "draft"
+    ACTIVE = "active"
+    ACHIEVED = "achieved"
+    FAILED = "failed"
+    ABANDONED = "abandoned"
 
 
 class GoalLoadError(Exception):
     """Error loading a goal from YAML."""
 
     pass
-
-
-# Registry of measurement source factories
-MEASUREMENT_SOURCES = {
-    "axn": create_axn_source,
-}
 
 
 def load_goal_from_yaml(file_path: str | Path) -> Goal:

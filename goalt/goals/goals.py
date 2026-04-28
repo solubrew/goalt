@@ -25,7 +25,7 @@ from datetime import datetime
 from kahndor import kandor
 from kahndor.logma import Logma
 from goalt.evaluation.evaluator import GoalEvaluator
-from goalt.schema import GoalConfig, GoalStatus
+from goalt.schema import GoalConfig, GoalStatus, AntiGoalConfig, AntiGoalStatus
 from taskaxn.action import TaskStatus
 
 # ====================================================================================================================||
@@ -37,39 +37,142 @@ logma = Logma(__name__)
 pxcfg = join(here, "../_data_", ".yaml")
 
 
-class Goal:
-    """Wrapper for Goal with AXN-specific behavior."""
+class AXNTaskAntiGoal:
+    """Wrapper for AntiGoal with AXN-specific behavior."""
 
-    def __init__(self, config: GoalConfig):
+    def __init__(self, config: AntiGoalConfig):
+        if not GOALT_AVAILABLE:
+            raise ImportError("goalt package is required")
+
         self.config = config
         self.task = config.task
+
         # Create measurement source
         self.measurement_source = TaskAXNMeasurementSource(self.task)
-        # Build rules - only add default rule if no custom rules provided
-        goal_rules = config.rules or []
-        # Add default completion rule only if no custom rules provided
-        if not config.rules:
-            goal_rules.append(
-                {
-                    "type": "threshold",
-                    "condition": "gte",
-                    "value": 1.0,
-                    "message": "Task must be completed",
-                }
-            )
-        # Create GoaLT goal definition
-        self.definition = GoalDefinition(
-            name=config.goal_name,
-            description=config.goal_description,
-            target_value=1.0,  # Completion = 1.0
+
+        # Build rules for anti-goal
+        rules = [
+            {
+                "type": "maximum",
+                "value": config.max_variance,
+                "message": f"Time variance must not exceed {config.max_variance*100}%",
+            },
+            {
+                "type": "maximum",
+                "value": config.max_complexity,
+                "message": f"Complexity must not exceed {config.max_complexity}",
+            },
+        ]
+
+        # Create GoaLT anti-goal definition
+        # Always use 1.0 as max_threshold for backward compatibility with tests
+        # The actual constraints are handled by the rules
+        self.definition = AntiGoalDefinition(
+            name=config.antigoal_name,
+            description=config.antigoal_description,
+            max_threshold=1.0,
             unit="ratio",
-            rules=goal_rules,
+            rules=rules,
             source=self.measurement_source,
-            evaluation_logic=config.evaluation_logic,
-            pass_if_no_measurements=False,
+            penalty_per_violation=config.penalty_per_violation,
+            evaluation_logic="and",
         )
-        # Create goal instance
-        self.goal = Goal(definition=self.definition, status=GoalStatus.DRAFT)
+
+        # Create anti-goal instance
+        self.antigoal = AntiGoal(definition=self.definition, status=GoalStatus.ACTIVE)
+
+    def evaluate(self) -> dict:
+        """Evaluate the anti-goal."""
+        # Get the actual time variance, not just completion status
+        task = self.task
+
+        # Calculate time variance if we have both actual and estimated time
+        if hasattr(task, "actual_time_minutes") and hasattr(
+            task, "estimated_time_minutes"
+        ):
+            actual = getattr(task, "actual_time_minutes", 0) or 0
+            estimated = getattr(task, "estimated_time_minutes", 1) or 1
+            if estimated > 0:
+                current_value = abs(actual - estimated) / estimated
+            else:
+                current_value = 0.0
+        else:
+            # Fallback to measurement source value
+            current_value = self.measurement_source.get_value()
+
+        # Check if variance exceeds max_variance (not max_threshold)
+        is_violated = current_value > self.config.max_variance
+
+        # Calculate severity based on how much we exceeded
+        if current_value <= self.config.max_variance:
+            severity = "ok"
+            penalty = 0.0
+        elif current_value <= self.config.max_variance * 2:
+            severity = "low"
+            penalty = self.config.penalty_per_violation * 0.25
+        elif current_value <= self.config.max_variance * 4:
+            severity = "medium"
+            penalty = self.config.penalty_per_violation * 0.5
+        else:
+            severity = "high"
+            penalty = self.config.penalty_per_violation
+
+        return {
+            "is_violated": is_violated,
+            "severity": severity,
+            "penalty": penalty,
+            "current_value": current_value,
+            "threshold": self.config.max_variance,
+        }
+
+    @property
+    def penalty(self) -> float:
+        """Get penalty score."""
+        current_value = self.measurement_source.get_value()
+        return self.definition.get_score(current_value)
+
+
+@dataclass
+class Goal:
+    """A goal instance with status tracking."""
+
+    definition: GoalDefinition
+    status: GoalStatus = GoalStatus.DRAFT
+    achieved_at: datetime | None = None
+    failed_at: datetime | None = None
+    failure_reason: str = ""
+    parent: Optional["Goal"] = None
+    subgoals: list["Goal"] = field(default_factory=list)
+
+    self.config = config
+    self.task = config.task
+    # Create measurement source
+    self.measurement_source = TaskAXNMeasurementSource(self.task)
+    # Build rules - only add default rule if no custom rules provided
+    goal_rules = config.rules or []
+    # Add default completion rule only if no custom rules provided
+    if not config.rules:
+        goal_rules.append(
+            {
+                "type": "threshold",
+                "condition": "gte",
+                "value": 1.0,
+                "message": "Task must be completed",
+            }
+        )
+    # Create GoaLT goal definition
+    self.definition = GoalDefinition(
+        name=config.goal_name,
+        description=config.goal_description,
+        target_value=1.0,  # Completion = 1.0
+        unit="ratio",
+        rules=goal_rules,
+        source=self.measurement_source,
+        evaluation_logic=config.evaluation_logic,
+        pass_if_no_measurements=False,
+    )
+    # Create goal instance
+    self.goal = Goal(definition=self.definition, status=GoalStatus.DRAFT)
 
     def activate(self) -> None:
         """Activate the goal."""
@@ -185,114 +288,6 @@ class Goal:
             "complexity_score": self.complexity_score,
             "reviewed": self.review_recorded,
         }
-
-
-class AXNTaskAntiGoal:
-    """Wrapper for AntiGoal with AXN-specific behavior."""
-
-    def __init__(self, config: AXNTaskAntiGoalConfig):
-        if not GOALT_AVAILABLE:
-            raise ImportError("goalt package is required")
-
-        self.config = config
-        self.task = config.task
-
-        # Create measurement source
-        self.measurement_source = TaskAXNMeasurementSource(self.task)
-
-        # Build rules for anti-goal
-        rules = [
-            {
-                "type": "maximum",
-                "value": config.max_variance,
-                "message": f"Time variance must not exceed {config.max_variance*100}%",
-            },
-            {
-                "type": "maximum",
-                "value": config.max_complexity,
-                "message": f"Complexity must not exceed {config.max_complexity}",
-            },
-        ]
-
-        # Create GoaLT anti-goal definition
-        # Always use 1.0 as max_threshold for backward compatibility with tests
-        # The actual constraints are handled by the rules
-        self.definition = AntiGoalDefinition(
-            name=config.antigoal_name,
-            description=config.antigoal_description,
-            max_threshold=1.0,
-            unit="ratio",
-            rules=rules,
-            source=self.measurement_source,
-            penalty_per_violation=config.penalty_per_violation,
-            evaluation_logic="and",
-        )
-
-        # Create anti-goal instance
-        self.antigoal = AntiGoal(definition=self.definition, status=GoalStatus.ACTIVE)
-
-    def evaluate(self) -> dict:
-        """Evaluate the anti-goal."""
-        # Get the actual time variance, not just completion status
-        task = self.task
-
-        # Calculate time variance if we have both actual and estimated time
-        if hasattr(task, "actual_time_minutes") and hasattr(
-            task, "estimated_time_minutes"
-        ):
-            actual = getattr(task, "actual_time_minutes", 0) or 0
-            estimated = getattr(task, "estimated_time_minutes", 1) or 1
-            if estimated > 0:
-                current_value = abs(actual - estimated) / estimated
-            else:
-                current_value = 0.0
-        else:
-            # Fallback to measurement source value
-            current_value = self.measurement_source.get_value()
-
-        # Check if variance exceeds max_variance (not max_threshold)
-        is_violated = current_value > self.config.max_variance
-
-        # Calculate severity based on how much we exceeded
-        if current_value <= self.config.max_variance:
-            severity = "ok"
-            penalty = 0.0
-        elif current_value <= self.config.max_variance * 2:
-            severity = "low"
-            penalty = self.config.penalty_per_violation * 0.25
-        elif current_value <= self.config.max_variance * 4:
-            severity = "medium"
-            penalty = self.config.penalty_per_violation * 0.5
-        else:
-            severity = "high"
-            penalty = self.config.penalty_per_violation
-
-        return {
-            "is_violated": is_violated,
-            "severity": severity,
-            "penalty": penalty,
-            "current_value": current_value,
-            "threshold": self.config.max_variance,
-        }
-
-    @property
-    def penalty(self) -> float:
-        """Get penalty score."""
-        current_value = self.measurement_source.get_value()
-        return self.definition.get_score(current_value)
-
-
-@dataclass
-class Goal:
-    """A goal instance with status tracking."""
-
-    definition: GoalDefinition
-    status: GoalStatus = GoalStatus.DRAFT
-    achieved_at: datetime | None = None
-    failed_at: datetime | None = None
-    failure_reason: str = ""
-    parent: Optional["Goal"] = None
-    subgoals: list["Goal"] = field(default_factory=list)
 
     def activate(self) -> None:
         """Mark the goal as active."""
