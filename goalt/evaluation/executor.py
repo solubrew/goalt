@@ -5,7 +5,7 @@
     docid:
     name:
     description: >
-        Plan executor for GoaLT planning.
+        Plan executor for GoaLT models.
     version: 0.0.0.0.0.0
     authority: filesystem
     security: seclvl2

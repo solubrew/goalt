@@ -324,32 +324,32 @@ dimensions:
         - file: goalt/core.py
           name: from __future__ import annotations
           type: import_from
-        - file: goalt/planning/goap.py
+        - file: goalt/models/goap.py
           name: from copy import deepcopy
           type: import_from
-        - file: goalt/planning/goap.py
-          name: from goalt.planning.domain import Precondition
+        - file: goalt/models/goap.py
+          name: from goalt.models.domain import Precondition
           type: import_from
-        - file: goalt/planning/goap.py
-          name: from goalt.planning.domain import Effect
+        - file: goalt/models/goap.py
+          name: from goalt.models.domain import Effect
           type: import_from
-        - file: goalt/planning/goap.py
-          name: from goalt.planning.planner import PlanStep
+        - file: goalt/models/goap.py
+          name: from goalt.models.planner import PlanStep
           type: import_from
         rule: 'Unused imports: 14'
         severity: medium
       - fix: Remove or export unused functions
         items:
-        - file: goalt/planning/goap.py
+        - file: goalt/models/goap.py
           name: create_game_goap_actions
           type: function
-        - file: goalt/planning/htn.py
+        - file: goalt/models/htn.py
           name: create_robot_htn_domain
           type: function
-        - file: goalt/planning/pddl.py
+        - file: goalt/models/pddl.py
           name: parse_pddl_domain
           type: function
-        - file: goalt/planning/pddl.py
+        - file: goalt/models/pddl.py
           name: generate_pddl_files
           type: function
         rule: 'Unused functions: 4'
@@ -365,25 +365,25 @@ dimensions:
         - file: goalt/core.py
           name: AntiGoal
           type: class
-        - file: goalt/planning/goap.py
+        - file: goalt/models/goap.py
           name: NPC
           type: class
-        - file: goalt/planning/htn.py
+        - file: goalt/models/htn.py
           name: HTNPlanner
           type: class
-        - file: goalt/planning/pddl.py
+        - file: goalt/models/pddl.py
           name: PDDLPlanner
           type: class
-        - file: goalt/planning/domain.py
+        - file: goalt/models/domain.py
           name: TruthValue
           type: class
-        - file: goalt/planning/domain.py
+        - file: goalt/models/domain.py
           name: Domain
           type: class
-        - file: goalt/planning/executor.py
+        - file: goalt/models/executor.py
           name: Executor
           type: class
-        - file: goalt/planning/planner.py
+        - file: goalt/models/planner.py
           name: Planner
           type: class
         rule: 'Unused classes: 10'
@@ -417,20 +417,20 @@ dimensions:
       - file: goalt/__init__.py
         module: goalt.goalt
         project: goalt
-      - file: goalt/planning/__init__.py
-        module: goalt.planning.domain
+      - file: goalt/models/__init__.py
+        module: goalt.models.domain
         project: goalt
-      - file: goalt/planning/__init__.py
-        module: goalt.planning.domain
+      - file: goalt/models/__init__.py
+        module: goalt.models.domain
         project: goalt
-      - file: goalt/planning/__init__.py
-        module: goalt.planning.domain
+      - file: goalt/models/__init__.py
+        module: goalt.models.domain
         project: goalt
-      - file: goalt/planning/__init__.py
-        module: goalt.planning.domain
+      - file: goalt/models/__init__.py
+        module: goalt.models.domain
         project: goalt
-      - file: goalt/planning/__init__.py
-        module: goalt.planning.domain
+      - file: goalt/models/__init__.py
+        module: goalt.models.domain
         project: goalt
       internal_imports: 38
       internal_projects_used:
@@ -626,7 +626,7 @@ dimensions:
           line: 118
           type: float
           value: 100.0
-        - file: goalt/planning/executor.py
+        - file: goalt/models/executor.py
           line: 206
           type: float
           value: 100.0
@@ -710,7 +710,7 @@ dimensions:
       - loader
       - measure
       - planners
-      - planning
+      - models
       - sources
       - status
       context:
@@ -730,7 +730,7 @@ dimensions:
       - evaluator
       - loader
       - planners
-      - planning
+      - models
       - sources
       score: 100
       status: pass

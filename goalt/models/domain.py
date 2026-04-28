@@ -5,7 +5,7 @@
         docid:
         name:
         description: >
-            Domain definitions for planning - actions, tasks, methods.
+            Domain definitions for models - actions, tasks, methods.
         version: 0.0.0.0.0.0
         authority: filesystem
         security: seclvl2
@@ -50,7 +50,7 @@ class TruthValue(Enum):
 
 @dataclass
 class Predicate:
-    """A predicate (atomic formula) in planning."""
+    """A predicate (atomic formula) in models."""
 
     name: str
     args: tuple = field(default_factory=tuple)
@@ -97,7 +97,7 @@ class Literal:
 
 @dataclass
 class State:
-    """A planning state with predicates and numeric fluents."""
+    """A models state with predicates and numeric fluents."""
 
     predicates: set = field(default_factory=set)
     fluents: dict = field(default_factory=dict)
@@ -168,7 +168,7 @@ class Effect:
 @dataclass
 class Action:
     """
-    A planning action (STRIPS-like).
+    A models action (STRIPS-like).
     Similar to PDDL actions with preconditions and effects.
     """
 
@@ -211,7 +211,7 @@ class Action:
 @dataclass
 class Task:
     """
-    A high-level task for HTN planning.
+    A high-level task for HTN models.
     Can be decomposed into subtasks via methods.
     """
 
@@ -229,7 +229,7 @@ class Task:
 class Method:
     """
     A method for decomposing a compound task into subtasks.
-    Used in HTN planning.
+    Used in HTN models.
     """
 
     name: str
@@ -244,7 +244,7 @@ class Method:
 @dataclass
 class Domain:
     """
-    A planning domain containing actions and tasks.
+    A models domain containing actions and tasks.
     Similar to PDDL domain definitions.
     """
 

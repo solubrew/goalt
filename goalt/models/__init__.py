@@ -1,5 +1,5 @@
 """
-Planning module for GoaLT - Hierarchical Task Network, PDDL, and GOAP planning.
+Planning module for GoaLT - Hierarchical Task Network, PDDL, and GOAP models.
 """
 
 from goalt.planning.domain import Domain, Action, Task, Method, Precondition, Effect
@@ -13,7 +13,7 @@ from goalt.planning.goap import GOAPPlanner, GOAPAction, GOAPGoal
 __all__ = [
     # Core
     "Domain",
-    "Action", 
+    "Action",
     "Task",
     "Method",
     "WorldState",
@@ -28,7 +28,7 @@ __all__ = [
     "HTNTaskNetwork",
     # PDDL
     "PDDLDomain",
-    "PDDLProblem", 
+    "PDDLProblem",
     "PDDLPlanner",
     # GOAP
     "GOAPPlanner",

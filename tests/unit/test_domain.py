@@ -4,146 +4,136 @@ Test domain module.
 
 import pytest
 from goalt.planning.domain import (
-    Domain, Action, Effect, Predicate, Literal, State, Precondition
+    Domain,
+    Action,
+    Effect,
+    Predicate,
+    Literal,
+    State,
+    Precondition,
 )
 
 
 class TestEffect:
     """Test Effect class."""
-    
+
     def test_add_effect(self):
         """Test add effect creation."""
-        effect = Effect(predicate="on", params={"arg1": "table", "arg2": "block"}, add=True)
-        
+        effect = Effect(
+            predicate="on", params={"arg1": "table", "arg2": "block"}, add=True
+        )
+
         assert effect.add is True
         assert effect.predicate == "on"
-    
+
     def test_delete_effect(self):
         """Test delete effect creation."""
         effect = Effect(predicate="on", params={}, add=False)
-        
+
         assert effect.add is False
-    
+
     def test_effect_str(self):
         """Test effect string representation."""
         effect = Effect(predicate="clear", params={"arg1": "block"}, add=True)
-        
+
         assert "clear" in str(effect)
 
 
 class TestAction:
     """Test Action class."""
-    
+
     def test_create_action(self):
         """Test creating an action."""
         action = Action(
             name="move",
             preconditions=[Precondition(predicate="clear", params={})],
-            effects=[Effect(predicate="on", params={}, add=True)]
+            effects=[Effect(predicate="on", params={}, add=True)],
         )
-        
+
         assert action.name == "move"
         assert len(action.preconditions) == 1
         assert len(action.effects) == 1
-    
+
     def test_action_applicable(self):
         """Test action applicability check."""
         action = Action(
             name="test",
             preconditions=[Precondition(predicate="ready", params={"x": 1})],
-            effects=[]
+            effects=[],
         )
 
         # State format: {predicate: {param: value}}
         state = {"ready": {"x": 1}}
-        
+
         assert action.applicable(state) is True
-    
+
     def test_action_with_negative_precondition(self):
         """Test action with negative precondition."""
         action = Action(
             name="test",
             preconditions=[Precondition(predicate="blocked", params={})],
-            effects=[]
+            effects=[],
         )
-        
+
         state = {}
-        
+
         # Empty state means precondition not met
         assert action.applicable(state) is False
-    
+
     def test_action_apply(self):
         """Test action effect application."""
         action = Action(
             name="place",
             preconditions=[],
-            effects=[Effect(predicate="on", params={}, add=True)]
+            effects=[Effect(predicate="on", params={}, add=True)],
         )
-        
+
         state = {}
         new_state = action.apply(state)
-        
+
         assert "on" in new_state
-    
+
     def test_action_instantiate(self):
         """Test action parameter instantiation."""
-        action = Action(
-            name="move",
-            preconditions=[],
-            effects=[]
-        )
-        
+        action = Action(name="move", preconditions=[], effects=[])
+
         assert action.name == "move"
 
 
 class TestDomain:
     """Test Domain class."""
-    
+
     def test_create_domain(self):
         """Test creating a domain."""
         domain = Domain(
             name="blocksworld",
-            description="Blocks world planning domain",
-            types={"object": ["block", "table"]}
+            description="Blocks world models domain",
+            types={"object": ["block", "table"]},
         )
-        
+
         assert domain.name == "blocksworld"
-        assert domain.description == "Blocks world planning domain"
+        assert domain.description == "Blocks world models domain"
         assert "object" in domain.types
-    
+
     def test_ground_actions(self):
         """Test action grounding."""
-        domain = Domain(
-            name="test",
-            types={"object": ["a", "b"]}
-        )
-        
-        action = Action(
-            name="test",
-            preconditions=[],
-            effects=[]
-        )
-        
+        domain = Domain(name="test", types={"object": ["a", "b"]})
+
+        action = Action(name="test", preconditions=[], effects=[])
+
         domain.add_action(action)
-        
+
         assert len(domain.actions) == 1
 
 
 class TestIntegration:
     """Integration tests."""
-    
+
     def test_simple_planning_domain(self):
-        """Test a simple planning domain."""
-        domain = Domain(
-            name="simple",
-            types={"object": ["x", "y"]}
-        )
-        
-        action = Action(
-            name="noop",
-            preconditions=[],
-            effects=[]
-        )
+        """Test a simple models domain."""
+        domain = Domain(name="simple", types={"object": ["x", "y"]})
+
+        action = Action(name="noop", preconditions=[], effects=[])
         domain.add_action(action)
-        
+
         assert domain.get_action("noop") is not None

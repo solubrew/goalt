@@ -1,5 +1,5 @@
 name: goalt
-description: Goal-Oriented Action Planning (GOAP) and Hierarchical Task Network (HTN) planning library with goal tracking and AXN integration
+description: Goal-Oriented Action Planning (GOAP) and Hierarchical Task Network (HTN) models library with goal tracking and AXN integration
 author: Solubrew
 version: 0.1.0
 repository: https://github.com/solubrew/goalt
@@ -10,7 +10,7 @@ dependencies:
   - pyyaml
   - networkx
 tags:
-  - planning
+  - models
   - goap
   - htn
   - goals

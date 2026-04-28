@@ -307,7 +307,7 @@ def planning():
 
 @planning.command()
 def info():
-    """Show planning module information."""
+    """Show models module information."""
     click.echo("GoaLT Planning Module")
     click.echo("  - GOAP (Goal-Oriented Action Planning)")
     click.echo("  - HTN (Hierarchical Task Network)")
