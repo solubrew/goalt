@@ -37,16 +37,137 @@ logma = Logma(__name__)
 pxcfg = join(here, "../_data_", ".yaml")
 
 
-class AXNTaskAntiGoal:
-    """Wrapper for AntiGoal with AXN-specific behavior."""
+@dataclass
+class AntiGoalDefinition:
+    """
+    An AntiGoal defines what should be AVOIDED.
 
-    def __init__(self, config: AntiGoalConfig):
-        if not GOALT_AVAILABLE:
-            raise ImportError("goalt package is required")
+    Unlike goals which track positive outcomes, antigoals track
+    negative outcomes that should be minimized or eliminated.
+    """
 
+    name: str
+    description: str
+    max_threshold: float  # Maximum acceptable value (above = violation)
+    unit: str
+    rules: list[dict] = field(default_factory=list)
+    measurements: list[Measurement] = field(default_factory=list)
+    created_at: datetime = field(default_factory=datetime.now)
+    source: Any = field(default_factory=lambda: None)
+    penalty_per_violation: float = 1.0  # Score penalty per violation
+    evaluation_logic: str = "and"
+    fail_if_no_measurements: bool = False
+    weight: float = 1.0  # Weight for scoring
+    priority: int = 1  # Priority level
+    tags: list[str] = field(default_factory=list)  # Tags for categorization
+
+    def add_measurement(self, measurement: Measurement) -> None:
+        """Add a measurement to this antigoal."""
+        self.measurements.append(measurement)
+
+    def get_latest_value(self) -> float | None:
+        """Get the most recent measurement value."""
+        if self.source:
+            try:
+                return self.source.get_value()
+            except Exception:
+                pass
+        if not self.measurements:
+            return None
+        return self.measurements[-1].value
+
+    def get_measurements(self) -> list[Measurement]:
+        """Get all measurements."""
+        if self.source:
+            try:
+                return self.source.get_measurements()
+            except Exception:
+                pass
+        return self.measurements
+
+    def is_violated(self, current_value: float | None) -> bool:
+        """Check if antigoal is violated (value exceeds threshold)."""
+        if current_value is None:
+            return False
+        return current_value > self.max_threshold
+
+    def get_score(self, current_value: float | None) -> float:
+        """
+        Calculate score for this antigoal.
+
+        Returns 0 if not violated, penalty_per_violation if violated.
+        Can be extended to calculate severity based on how much threshold is exceeded.
+        """
+        if self.is_violated(current_value):
+            return self.penalty_per_violation
+        return 0.0
+
+    def get_severity(self, current_value: float | None) -> str:
+        """Get severity level based on how much threshold is exceeded."""
+        if current_value is None:
+            return "unknown"
+
+        if not self.is_violated(current_value):
+            return "ok"
+
+        exceed_ratio = (current_value - self.max_threshold) / self.max_threshold
+
+        if exceed_ratio > 1.0:
+            return "critical"
+        elif exceed_ratio > 0.5:
+            return "high"
+        elif exceed_ratio > 0.25:
+            return "medium"
+        else:
+            return "low"
+
+
+@dataclass
+class AntiGoal:
+    """An AntiGoal instance with status tracking."""
+
+    definition: AntiGoalDefinition
+    status: GoalStatus = GoalStatus.ACTIVE
+    achieved_at: datetime | None = None
+
+    def activate(self) -> None:
+        """Mark the goal as active."""
+        self.status = GoalStatus.ACTIVE
+
+    def achieve(self) -> None:
+        """Mark the goal as achieved."""
+        self.status = GoalStatus.ACHIEVED
+        self.achieved_at = datetime.now()
+
+    def fail(self) -> None:
+        """Mark the goal as failed."""
+        self.status = GoalStatus.FAILED
+
+    def abandon(self) -> None:
+        """Mark the goal as abandoned."""
+        self.status = GoalStatus.ABANDONED
+
+    @property
+    def progress(self) -> float:
+        """Get current progress percentage."""
+        # For antigoals, progress is inverted
+        # 100% = fully avoiding the bad outcome
+        latest = self.definition.get_latest_value()
+        if latest is None:
+            return 100.0
+        if latest >= self.definition.max_threshold:
+            return 0.0
+        return max(0.0, 100.0 * (1.0 - latest / self.definition.max_threshold))
+
+    @property
+    def is_complete(self) -> bool:
+        """Check if goal is complete (achieved or failed)."""
+        return self.status in (GoalStatus.ACHIEVED, GoalStatus.FAILED)
+
+    def _post_init_(self, config: AntiGoalConfig):
+        """Initialize AntiGoal with config."""
         self.config = config
         self.task = config.task
-
         # Create measurement source
         self.measurement_source = TaskAXNMeasurementSource(self.task)
 
@@ -445,134 +566,6 @@ class ProcessBoundary:
         if self.is_violated(current_value):
             return self.penalty_score
         return 0.0
-
-
-@dataclass
-class AntiGoalDefinition:
-    """
-    An AntiGoal defines what should be AVOIDED.
-
-    Unlike goals which track positive outcomes, antigoals track
-    negative outcomes that should be minimized or eliminated.
-    """
-
-    name: str
-    description: str
-    max_threshold: float  # Maximum acceptable value (above = violation)
-    unit: str
-    rules: list[dict] = field(default_factory=list)
-    measurements: list[Measurement] = field(default_factory=list)
-    created_at: datetime = field(default_factory=datetime.now)
-    source: Any = field(default_factory=lambda: None)
-    penalty_per_violation: float = 1.0  # Score penalty per violation
-    evaluation_logic: str = "and"
-    fail_if_no_measurements: bool = False
-    weight: float = 1.0  # Weight for scoring
-    priority: int = 1  # Priority level
-    tags: list[str] = field(default_factory=list)  # Tags for categorization
-
-    def add_measurement(self, measurement: Measurement) -> None:
-        """Add a measurement to this antigoal."""
-        self.measurements.append(measurement)
-
-    def get_latest_value(self) -> float | None:
-        """Get the most recent measurement value."""
-        if self.source:
-            try:
-                return self.source.get_value()
-            except Exception:
-                pass
-        if not self.measurements:
-            return None
-        return self.measurements[-1].value
-
-    def get_measurements(self) -> list[Measurement]:
-        """Get all measurements."""
-        if self.source:
-            try:
-                return self.source.get_measurements()
-            except Exception:
-                pass
-        return self.measurements
-
-    def is_violated(self, current_value: float | None) -> bool:
-        """Check if antigoal is violated (value exceeds threshold)."""
-        if current_value is None:
-            return False
-        return current_value > self.max_threshold
-
-    def get_score(self, current_value: float | None) -> float:
-        """
-        Calculate score for this antigoal.
-
-        Returns 0 if not violated, penalty_per_violation if violated.
-        Can be extended to calculate severity based on how much threshold is exceeded.
-        """
-        if self.is_violated(current_value):
-            return self.penalty_per_violation
-        return 0.0
-
-    def get_severity(self, current_value: float | None) -> str:
-        """Get severity level based on how much threshold is exceeded."""
-        if current_value is None:
-            return "unknown"
-
-        if not self.is_violated(current_value):
-            return "ok"
-
-        exceed_ratio = (current_value - self.max_threshold) / self.max_threshold
-
-        if exceed_ratio > 1.0:
-            return "critical"
-        elif exceed_ratio > 0.5:
-            return "high"
-        elif exceed_ratio > 0.25:
-            return "medium"
-        else:
-            return "low"
-
-
-@dataclass
-class AntiGoal:
-    """An AntiGoal instance with status tracking."""
-
-    definition: AntiGoalDefinition
-    status: GoalStatus = GoalStatus.ACTIVE
-    achieved_at: datetime | None = None
-
-    def activate(self) -> None:
-        """Mark the goal as active."""
-        self.status = GoalStatus.ACTIVE
-
-    def achieve(self) -> None:
-        """Mark the goal as achieved."""
-        self.status = GoalStatus.ACHIEVED
-        self.achieved_at = datetime.now()
-
-    def fail(self) -> None:
-        """Mark the goal as failed."""
-        self.status = GoalStatus.FAILED
-
-    def abandon(self) -> None:
-        """Mark the goal as abandoned."""
-        self.status = GoalStatus.ABANDONED
-
-    @property
-    def progress(self) -> float:
-        """Get current progress percentage."""
-        # For antigoals, progress is inverted
-        # 100% = fully avoiding the bad outcome
-        latest = self.definition.get_latest_value()
-        if latest is None:
-            return 100.0
-        if latest >= self.definition.max_threshold:
-            return 0.0
-        return max(0.0, 100.0 * (1.0 - latest / self.definition.max_threshold))
-
-    @property
-    def is_complete(self) -> bool:
-        """Check if goal is complete (achieved or failed)."""
-        return self.status in (GoalStatus.ACHIEVED, GoalStatus.FAILED)
 
 
 # @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@||
