@@ -28,7 +28,46 @@ log = True
 logma = Logma(__name__)
 
 # ====================================================================================================================||
-pxcfg = join(here, "_data_", ".yaml")
+pxcfg = join(here, "_data_", "goalt.yaml")
+
+
+class GoaLT(object):
+    """"""
+
+    def __init__(self, cfg=None):
+        """"""
+        self.config = kahndor.Instruct(pxcfg).select("GoaLT").override(cfg)
+        self.goals = []
+        self.antigoals = []
+        self.boundaries = []
+        self.rubrics = []
+
+    def add_antigoal(self, antigoal=None):
+        """"""
+        if antigoal is None:
+            raise ValueError("Antigoal cannot be None")
+        self.antigoals.append(antigoal)
+
+    def add_boundaries(self, boundary):
+        """"""
+        if boundary is None:
+            raise ValueError("Boundary cannot be None")
+        self.boundaries.append(boundary)
+        return self
+
+    def add_goal(self, goal=None):
+        """"""
+        if goal is None:
+            raise ValueError("Goal cannot be None")
+        self.goals.append(goal)
+        return self
+
+    def add_rubric(self, rubric=None):
+        """"""
+        if rubric is None:
+            raise ValueError("Rubric cannot be None")
+        self.rubrics.append(rubric)
+        return self
 
 
 # ====================================================================================================================||

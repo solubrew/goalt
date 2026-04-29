@@ -24,9 +24,10 @@ from datetime import datetime
 # ======================================Solutions Brewer Library Modules==============================================||
 from kahndor import kandor
 from kahndor.logma import Logma
-from goalt.evaluation.evaluator import GoalEvaluator
+from goalt.evaluation.evaluator import GoalEvaluator, GoalEvaluation
 from goalt.schema import GoalConfig, GoalStatus, AntiGoalConfig, AntiGoalStatus
 from taskaxn.action import TaskStatus
+from goalt.evaluation.metrics import GoalMeasurement
 
 # ====================================================================================================================||
 here = join(dirname(__file__), "")  # ||
@@ -51,7 +52,7 @@ class AntiGoalDefinition:
     max_threshold: float  # Maximum acceptable value (above = violation)
     unit: str
     rules: list[dict] = field(default_factory=list)
-    measurements: list[Measurement] = field(default_factory=list)
+    measurements: list[GoalMeasurement] = field(default_factory=list)
     created_at: datetime = field(default_factory=datetime.now)
     source: Any = field(default_factory=lambda: None)
     penalty_per_violation: float = 1.0  # Score penalty per violation
@@ -61,7 +62,7 @@ class AntiGoalDefinition:
     priority: int = 1  # Priority level
     tags: list[str] = field(default_factory=list)  # Tags for categorization
 
-    def add_measurement(self, measurement: Measurement) -> None:
+    def add_measurement(self, measurement: GoalMeasurement) -> None:
         """Add a measurement to this antigoal."""
         self.measurements.append(measurement)
 
@@ -76,7 +77,7 @@ class AntiGoalDefinition:
             return None
         return self.measurements[-1].value
 
-    def get_measurements(self) -> list[Measurement]:
+    def get_measurements(self) -> list[GoalMeasurement]:
         """Get all measurements."""
         if self.source:
             try:
@@ -168,8 +169,8 @@ class AntiGoal:
         """Initialize AntiGoal with config."""
         self.config = config
         self.task = config.task
-        # Create measurement source
-        self.measurement_source = TaskAXNMeasurementSource(self.task)
+        # # Create measurement source
+        # self.measurement_source = TaskAXNGoalMeasurementSource(self.task)
 
         # Build rules for anti-goal
         rules = [
@@ -254,6 +255,63 @@ class AntiGoal:
 
 
 @dataclass
+class GoalDefinition:
+    """Definition of a goal with rules and measurements."""
+
+    name: str
+    description: str
+    target_value: float
+    unit: str
+    rules: list[dict] = field(default_factory=list)
+    measurements: list[GoalMeasurement] = field(default_factory=list)
+    created_at: datetime = field(default_factory=datetime.now)
+    source: Any = field(
+        default_factory=lambda: None
+    )  # GoalMeasurement source (e.g., AXN)
+    evaluation_logic: str = "and"  # How to combine rules: "and" or "or"
+    pass_if_no_measurements: bool = False  # Pass if no measurements exist
+    weight: float = 1.0  # Weight for scoring
+    priority: int = 1  # Priority level
+    tags: list[str] = field(default_factory=list)  # Tags for categorization
+
+    def add_measurement(self, measurement: GoalMeasurement) -> None:
+        """Add a measurement to this goal definition."""
+        self.measurements.append(measurement)
+
+    def get_latest_value(self) -> float | None:
+        """Get the most recent measurement value."""
+        # If there's a source, get value from it
+        if self.source:
+            try:
+                return self.source.get_value()
+            except Exception:
+                pass
+
+        # Otherwise use manual measurements
+        if not self.measurements:
+            return None
+        return self.measurements[-1].value
+
+    def get_measurements(self) -> list[GoalMeasurement]:
+        """Get all measurements, including from source if available."""
+        # If there's a source, try to get measurements from it
+        if self.source:
+            try:
+                return self.source.get_measurements()
+            except Exception:
+                pass
+
+        return self.measurements
+
+    def get_progress(self) -> float:
+        """Calculate progress as a percentage (0-100)."""
+        latest = self.get_latest_value()
+        if latest is None or self.target_value == 0:
+            return 0.0
+        return min(100.0, (latest / self.target_value) * 100)
+
+
+@dataclass
 class Goal:
     """A goal instance with status tracking."""
 
@@ -265,10 +323,9 @@ class Goal:
     parent: Optional["Goal"] = None
     subgoals: list["Goal"] = field(default_factory=list)
 
-    self.config = config
-    self.task = config.task
+    config = None
     # Create measurement source
-    self.measurement_source = TaskAXNMeasurementSource(self.task)
+    # self.measurement_source = TaskAXNGoalMeasurementSource(self.task)
     # Build rules - only add default rule if no custom rules provided
     goal_rules = config.rules or []
     # Add default completion rule only if no custom rules provided
@@ -281,34 +338,31 @@ class Goal:
                 "message": "Task must be completed",
             }
         )
-    # Create GoaLT goal definition
-    self.definition = GoalDefinition(
-        name=config.goal_name,
-        description=config.goal_description,
-        target_value=1.0,  # Completion = 1.0
-        unit="ratio",
-        rules=goal_rules,
-        source=self.measurement_source,
-        evaluation_logic=config.evaluation_logic,
-        pass_if_no_measurements=False,
-    )
-    # Create goal instance
-    self.goal = Goal(definition=self.definition, status=GoalStatus.DRAFT)
+
+    def abandon(self) -> None:
+        """Mark the goal as abandoned."""
+        self.status = GoalStatus.ABANDONED
 
     def activate(self) -> None:
         """Activate the goal."""
         self.goal.activate()
         if hasattr(self.task, "status"):
             self.task.status = TaskStatus.RUNNING
+        self.status = GoalStatus.ACTIVE
 
     def achieve(self) -> None:
         """Mark the goal as achieved."""
         self.goal.achieve()
         if hasattr(self.task, "status"):
             self.task.status = TaskStatus.COMPLETED
+        self.status = GoalStatus.ACHIEVED
+        self.achieved_at = datetime.now()
 
-    def fail(self) -> None:
+    def fail(self, reason: str = "") -> None:
         """Mark the goal as failed."""
+        self.status = GoalStatus.FAILED
+        self.failed_at = datetime.now()
+        self.failure_reason = reason
         self.goal.fail()
         if hasattr(self.task, "status"):
             self.task.status = TaskStatus.FAILED
@@ -329,20 +383,21 @@ class Goal:
         return evaluator.evaluate(self.goal)
 
     @property
+    def is_active(self) -> bool:
+        """Check if goal is active."""
+        return self.status == GoalStatus.ACTIVE
+
+    @property
     def is_complete(self) -> bool:
         """Check if goal is complete."""
         # Check task status first
+        self.status in (GoalStatus.ACHIEVED, GoalStatus.FAILED)
         if hasattr(self.task, "status"):
             if self.task.status == TaskStatus.COMPLETED:
                 return True
             if self.task.status == TaskStatus.FAILED:
                 return True
         return self.goal.is_complete
-
-    @property
-    def progress(self) -> float:
-        """Get goal progress."""
-        return self.goal.progress
 
     def get_report(self) -> dict:
         """Get goal report."""
@@ -410,94 +465,27 @@ class Goal:
             "reviewed": self.review_recorded,
         }
 
-    def activate(self) -> None:
-        """Mark the goal as active."""
-        self.status = GoalStatus.ACTIVE
-
-    def achieve(self) -> None:
-        """Mark the goal as achieved."""
-        self.status = GoalStatus.ACHIEVED
-        self.achieved_at = datetime.now()
-
-    def fail(self, reason: str = "") -> None:
-        """Mark the goal as failed."""
-        self.status = GoalStatus.FAILED
-        self.failed_at = datetime.now()
-        self.failure_reason = reason
-
-    def abandon(self) -> None:
-        """Mark the goal as abandoned."""
-        self.status = GoalStatus.ABANDONED
+    def set_definition(self, definition: Dict) -> None:
+        """Add a subgoal definition to this goal."""
+        # Create GoaLT goal definition
+        self.definition = GoalDefinition(
+            name=self.config.goal_name,
+            description=self.config.goal_description,
+            target_value=1.0,  # Completion = 1.0
+            unit="ratio",
+            rules=definition.get("rules", []),
+            source=self.measurement_source,
+            evaluation_logic=self.config.evaluation_logic,
+            pass_if_no_measurements=False,
+        )
+        # # Create goal instance
+        # self.goal = Goal(definition=self.definition, status=GoalStatus.DRAFT)
 
     @property
     def progress(self) -> float:
         """Get current progress percentage."""
-        return self.definition.get_progress()
-
-    @property
-    def is_complete(self) -> bool:
-        """Check if goal is complete (achieved or failed)."""
-        return self.status in (GoalStatus.ACHIEVED, GoalStatus.FAILED)
-
-    @property
-    def is_active(self) -> bool:
-        """Check if goal is active."""
-        return self.status == GoalStatus.ACTIVE
-
-
-@dataclass
-class GoalDefinition:
-    """Definition of a goal with rules and measurements."""
-
-    name: str
-    description: str
-    target_value: float
-    unit: str
-    rules: list[dict] = field(default_factory=list)
-    measurements: list[Measurement] = field(default_factory=list)
-    created_at: datetime = field(default_factory=datetime.now)
-    source: Any = field(default_factory=lambda: None)  # Measurement source (e.g., AXN)
-    evaluation_logic: str = "and"  # How to combine rules: "and" or "or"
-    pass_if_no_measurements: bool = False  # Pass if no measurements exist
-    weight: float = 1.0  # Weight for scoring
-    priority: int = 1  # Priority level
-    tags: list[str] = field(default_factory=list)  # Tags for categorization
-
-    def add_measurement(self, measurement: Measurement) -> None:
-        """Add a measurement to this goal definition."""
-        self.measurements.append(measurement)
-
-    def get_latest_value(self) -> float | None:
-        """Get the most recent measurement value."""
-        # If there's a source, get value from it
-        if self.source:
-            try:
-                return self.source.get_value()
-            except Exception:
-                pass
-
-        # Otherwise use manual measurements
-        if not self.measurements:
-            return None
-        return self.measurements[-1].value
-
-    def get_measurements(self) -> list[Measurement]:
-        """Get all measurements, including from source if available."""
-        # If there's a source, try to get measurements from it
-        if self.source:
-            try:
-                return self.source.get_measurements()
-            except Exception:
-                pass
-
-        return self.measurements
-
-    def get_progress(self) -> float:
-        """Calculate progress as a percentage (0-100)."""
-        latest = self.get_latest_value()
-        if latest is None or self.target_value == 0:
-            return 0.0
-        return min(100.0, (latest / self.target_value) * 100)
+        self.definition.get_progress()
+        return self.goal.progress
 
 
 @dataclass
@@ -520,19 +508,13 @@ class ProcessBoundary:
     enforce: bool = True  # If True, violations are scored
     penalty_score: float = 0.0  # Penalty if boundary violated
     created_at: datetime = field(default_factory=datetime.now)
-    measurements: list[Measurement] = field(default_factory=list)
+    measurements: list[GoalMeasurement] = field(default_factory=list)
     warning_threshold: float = 0.8  # Warn at 80% of limit
     critical_threshold: float = 0.95  # Critical at 95% of limit
 
-    def add_measurement(self, measurement: Measurement) -> None:
+    def add_measurement(self, measurement: GoalMeasurement) -> None:
         """Add a measurement to this boundary."""
         self.measurements.append(measurement)
-
-    def get_latest_value(self) -> float | None:
-        """Get the most recent measurement value."""
-        if not self.measurements:
-            return None
-        return self.measurements[-1].value
 
     def is_violated(self, current_value: float | None) -> bool:
         """Check if boundary is violated."""
@@ -560,6 +542,12 @@ class ProcessBoundary:
         if current_value is None:
             return False
         return current_value >= (self.limit_value * self.critical_threshold)
+
+    def get_latest_value(self) -> float | None:
+        """Get the most recent measurement value."""
+        if not self.measurements:
+            return None
+        return self.measurements[-1].value
 
     def get_penalty(self, current_value: float | None) -> float:
         """Calculate penalty score for boundary violation."""
