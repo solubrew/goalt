@@ -35,7 +35,7 @@ log = True
 logma = Logma(__name__)
 
 # ====================================================================================================================||
-pxcfg = join(here, "_data_", ".yaml")
+pxcfg = join(here, "../_data_", ".yaml")
 
 
 @dataclass
@@ -168,7 +168,7 @@ def _parse_goal_data(data: dict, default_name: str) -> Goal:
         created_at = datetime.now()
 
     # Parse evaluation settings
-    evaluation = data.get("evaluation", {})
+    evaluation = data.get("../evaluation", {})
     evaluation_logic = evaluation.get("logic", "and")
     pass_if_no_measurements = evaluation.get("pass_if_no_measurements", False)
 

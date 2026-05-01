@@ -35,7 +35,7 @@ log = True
 logma = Logma(__name__)
 
 # ====================================================================================================================||
-pxcfg = join(here, "../_data_", ".yaml")
+pxcfg = join(here, "_data_", ".yaml")
 
 
 class EvaluationResult(Enum):

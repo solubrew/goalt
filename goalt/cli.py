@@ -61,7 +61,7 @@ def rubric():
 def load(path, save, name):
     """Load a rubrics from a YAML file."""
     from pathlib import Path
-    from goalt.rubrics.manager import RubricManager
+    from goalt.utilities.manager import RubricManager
 
     if not path:
         path = click.prompt("Path to rubrics YAML file", type=click.Path(exists=True))
@@ -113,7 +113,7 @@ def load(path, save, name):
 )
 def list_rubrics(show_all, user_only, installed_only):
     """List available rubrics."""
-    from goalt.rubrics.manager import RubricManager
+    from goalt.utilities.manager import RubricManager
 
     manager = RubricManager()
 
@@ -182,7 +182,7 @@ def template(output):
 def validate(file):
     """Validate a rubrics YAML file."""
     from pathlib import Path
-    from goalt.rubrics.manager import RubricManager
+    from goalt.utilities.manager import RubricManager
 
     manager = RubricManager()
     is_valid, errors = manager.validate_yaml(Path(file))
@@ -207,7 +207,7 @@ def score(rubric_name, goal, antigoal, interactive):
     Currently supports creating an interactive scoring session.
     Full goal/antigoal integration coming soon.
     """
-    from goalt.rubrics.manager import RubricManager
+    from goalt.utilities.manager import RubricManager
 
     manager = RubricManager()
 
@@ -262,7 +262,7 @@ def score(rubric_name, goal, antigoal, interactive):
 @click.option("--force", "-f", is_flag=True, help="Skip confirmation")
 def delete(name, force):
     """Delete a user rubrics."""
-    from goalt.rubrics.manager import RubricManager
+    from goalt.utilities.manager import RubricManager
 
     manager = RubricManager()
 

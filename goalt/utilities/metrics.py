@@ -30,7 +30,7 @@ log = True
 logma = Logma(__name__)
 
 # ====================================================================================================================||
-pxcfg = join(here, "_data_", ".yaml")
+pxcfg = join(here, "../evaluation/_data_", ".yaml")
 
 
 @dataclass

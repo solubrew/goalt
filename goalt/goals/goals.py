@@ -25,9 +25,9 @@ from datetime import datetime
 from kahndor import kandor
 from kahndor.logma import Logma
 from goalt.evaluation.evaluator import GoalEvaluator, GoalEvaluation
-from goalt.schema import GoalConfig, GoalStatus, AntiGoalConfig, AntiGoalStatus
+from goalt.utilities.schema import GoalStatus, AntiGoalConfig
 from taskaxn.action import TaskStatus
-from goalt.evaluation.metrics import GoalMeasurement
+from goalt.utilities.metrics import GoalMeasurement
 
 # ====================================================================================================================||
 here = join(dirname(__file__), "")  # ||

@@ -16,6 +16,12 @@ GoaLT is a goal defining library using rules and measurements to define and meas
 - Integration with Owl for ML aggregation
 - Integration with MindOT for decision making
 
+
+#TODO: integrat the following into the README.md
+- [] Evaluator vs Executor...evaluator reviews available information  in furtherence of goal
+     Executor actively looks for information relative to the goal to ensure it has been achieved
+
+
 ## Installation
 
 ```bash
