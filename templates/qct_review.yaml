@@ -1,7 +1,7 @@
 rubric:
   name: "QCT Review"
   version: "1.0"
-  description: "Quality, Cost, Time review rubric"
+  description: "Quality, Cost, Time review rubrics"
   categories:
     - name: "Quality"
       weight: 0.4

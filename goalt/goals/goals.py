@@ -358,6 +358,10 @@ class Goal:
         self.status = GoalStatus.ACHIEVED
         self.achieved_at = datetime.now()
 
+    def add_progress(self, progress: str):
+        """Add progress to the goal."""
+        pass
+
     def fail(self, reason: str = "") -> None:
         """Mark the goal as failed."""
         self.status = GoalStatus.FAILED

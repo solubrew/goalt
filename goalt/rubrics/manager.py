@@ -25,7 +25,7 @@ import importlib.resources
 # ======================================Solutions Brewer Library Modules==============================================||
 from kahndor import kahndor
 from kahndor.logma import Logma
-from goalt.rubric.models import Rubric
+from goalt.rubrics.models import Rubric
 
 # ====================================================================================================================||
 here = join(dirname(__file__), "")  # ||
@@ -37,11 +37,11 @@ pxcfg = join(here, "_data_", ".yaml")
 
 
 class RubricManager:
-    """Manages rubric loading, validation, and storage."""
+    """Manages rubrics loading, validation, and storage."""
 
     def __init__(self, rubrics_dir: Optional[Path] = None):
         """
-        Initialize the rubric manager.
+        Initialize the rubrics manager.
 
         Args:
             rubrics_dir: Optional custom directory for user rubrics.
@@ -61,10 +61,10 @@ class RubricManager:
 
     def load(self, path: Path | str) -> Rubric:
         """
-        Load a rubric from a YAML file.
+        Load a rubrics from a YAML file.
 
         Args:
-            path: Path to the YAML rubric file
+            path: Path to the YAML rubrics file
 
         Returns:
             Loaded Rubric object
@@ -80,23 +80,23 @@ class RubricManager:
         rubric = Rubric.from_yaml(path)
         errors = rubric.validate()
         if errors:
-            raise ValueError(f"Invalid rubric: {', '.join(errors)}")
+            raise ValueError(f"Invalid rubrics: {', '.join(errors)}")
 
         return rubric
 
     def save(self, rubric: Rubric, path: Optional[Path | str] = None) -> Path:
         """
-        Save a rubric to a YAML file.
+        Save a rubrics to a YAML file.
 
         Args:
             rubric: The Rubric object to save
             path: Optional path. If None, uses rubrics_dir/<name>.yaml
 
         Returns:
-            Path where the rubric was saved
+            Path where the rubrics was saved
         """
         if path is None:
-            # Create safe filename from rubric name
+            # Create safe filename from rubrics name
             safe_name = rubric.name.lower().replace(" ", "_")
             path = self.rubrics_dir / f"{safe_name}.yaml"
         else:
@@ -119,7 +119,7 @@ class RubricManager:
         try:
             rubrics = []
             # Check templates directory
-            templates_path = importlib.resources.files("goalt.rubric.templates")
+            templates_path = importlib.resources.files("goalt.rubrics.templates")
             if templates_path.is_dir():
                 for f in templates_path.iterdir():
                     if f.suffix == ".yaml":
@@ -137,7 +137,7 @@ class RubricManager:
 
     def get_user_rubric(self, name: str) -> Optional[Rubric]:
         """
-        Get a user rubric by name (without extension).
+        Get a user rubrics by name (without extension).
 
         Args:
             name: Rubric name
@@ -152,7 +152,7 @@ class RubricManager:
 
     def delete_user_rubric(self, name: str) -> bool:
         """
-        Delete a user rubric by name.
+        Delete a user rubrics by name.
 
         Args:
             name: Rubric name
@@ -168,7 +168,7 @@ class RubricManager:
 
     def validate_yaml(self, path: Path | str) -> tuple[bool, list[str]]:
         """
-        Validate a YAML rubric file.
+        Validate a YAML rubrics file.
 
         Args:
             path: Path to the YAML file

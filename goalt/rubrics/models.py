@@ -117,7 +117,7 @@ class Category:
 
 @dataclass
 class Rubric:
-    """A complete rubric for evaluating goals and antigoals."""
+    """A complete rubrics for evaluating goals and antigoals."""
 
     name: str
     categories: list[Category] = field(default_factory=list)
@@ -126,7 +126,7 @@ class Rubric:
 
     def to_dict(self) -> dict:
         return {
-            "rubric": {
+            "rubrics": {
                 "name": self.name,
                 "version": self.version,
                 "description": self.description,
@@ -136,7 +136,7 @@ class Rubric:
 
     @classmethod
     def from_dict(cls, data: dict) -> "Rubric":
-        rubric_data = data.get("rubric", data)
+        rubric_data = data.get("rubrics", data)
         return cls(
             name=rubric_data["name"],
             version=rubric_data.get("version", "1.0"),
@@ -148,7 +148,7 @@ class Rubric:
 
     @classmethod
     def from_yaml(cls, path: Path | str) -> "Rubric":
-        """Load a rubric from a YAML file."""
+        """Load a rubrics from a YAML file."""
         path = Path(path)
         if not path.exists():
             raise FileNotFoundError(f"Rubric file not found: {path}")
@@ -159,17 +159,17 @@ class Rubric:
         return cls.from_dict(data)
 
     def to_yaml(self, path: Path | str) -> None:
-        """Save a rubric to a YAML file."""
+        """Save a rubrics to a YAML file."""
         path = Path(path)
         with open(path, "w") as f:
             yaml.dump(self.to_dict(), f, default_flow_style=False, sort_keys=False)
 
     def total_points(self) -> float:
-        """Get total possible points for this rubric."""
+        """Get total possible points for this rubrics."""
         return sum(c.total_points() * c.weight for c in self.categories)
 
     def validate(self) -> list[str]:
-        """Validate the rubric and return list of errors."""
+        """Validate the rubrics and return list of errors."""
         errors = []
 
         if not self.name:
@@ -201,11 +201,11 @@ class Rubric:
 
     @staticmethod
     def template() -> str:
-        """Generate a template YAML rubric."""
-        return """rubric:
+        """Generate a template YAML rubrics."""
+        return """rubrics:
   name: "My Rubric"
   version: "1.0"
-  description: "Description of what this rubric evaluates"
+  description: "Description of what this rubrics evaluates"
   categories:
     - name: "Goals"
       weight: 0.6
@@ -307,7 +307,7 @@ class CategoryScore:
 
 @dataclass
 class RubricScore:
-    """Complete score for a rubric evaluation."""
+    """Complete score for a rubrics evaluation."""
 
     rubric: Rubric
     category_scores: list[CategoryScore]
@@ -336,7 +336,7 @@ class RubricScore:
     def summary(self) -> dict:
         """Get a summary dict of the score."""
         return {
-            "rubric": self.rubric.name,
+            "rubrics": self.rubric.name,
             "weighted_score": round(self.weighted_score, 2),
             "total_points": round(self.total_points, 2),
             "max_points": round(self.max_points, 2),

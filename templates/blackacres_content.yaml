@@ -4,7 +4,7 @@
 rubric:
   name: BlackAcres Content Review
   version: 1.0.0
-  description: Content review rubric for Farm History Vlog - animated farm animals discussing world history
+  description: Content review rubrics for Farm History Vlog - animated farm animals discussing world history
   categories:
     - name: Theme
       weight: 0.15

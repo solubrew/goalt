@@ -1,6 +1,6 @@
 """Rubric module for evaluating goals and antigoals."""
 
-from goalt.rubric.models import (
+from goalt.rubrics.models import (
     Criterion,
     SubCategory,
     Category,

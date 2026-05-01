@@ -1,10 +1,10 @@
-"""Unit tests for the rubric module."""
+"""Unit tests for the rubrics module."""
 
 import pytest
 import tempfile
 from pathlib import Path
 
-from goalt.rubric.models import (
+from goalt.rubrics.models import (
     Criterion,
     SubCategory,
     Category,
@@ -91,7 +91,7 @@ class TestRubric:
 
     def test_rubric_from_dict(self):
         data = {
-            "rubric": {
+            "rubrics": {
                 "name": "Test",
                 "version": "1.0",
                 "categories": [
@@ -101,9 +101,7 @@ class TestRubric:
                         "subcategories": [
                             {
                                 "name": "Completion",
-                                "criteria": [
-                                    {"name": "On-time", "max_points": 10}
-                                ],
+                                "criteria": [{"name": "On-time", "max_points": 10}],
                             }
                         ],
                     }
@@ -119,7 +117,8 @@ class TestRubric:
 
     def test_rubric_from_yaml(self):
         import yaml
-        content = '''rubric:
+
+        content = """rubrics:
   name: "YAML Rubric"
   version: "1.0"
   categories:
@@ -130,7 +129,7 @@ class TestRubric:
           criteria:
             - name: "A"
               max_points: 10
-'''
+"""
         with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
             f.write(content)
             f.flush()
@@ -188,10 +187,11 @@ class TestRubric:
         with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
             r.to_yaml(f.name)
             import yaml
+
             with open(f.name) as rf:
                 data = yaml.safe_load(rf)
         Path(f.name).unlink()
-        assert data["rubric"]["name"] == "Test"
+        assert data["rubrics"]["name"] == "Test"
 
 
 class TestRubricScore:
@@ -229,7 +229,9 @@ class TestRubricScore:
             subcategory_scores=[
                 SubCategoryScore(
                     subcategory=sc,
-                    criterion_scores=[CriterionScore(criterion=sc.criteria[0], points=8)],
+                    criterion_scores=[
+                        CriterionScore(criterion=sc.criteria[0], points=8)
+                    ],
                 )
             ],
         )
@@ -262,7 +264,12 @@ class TestRubricScore:
                         SubCategoryScore(
                             subcategory=r.categories[0].subcategories[0],
                             criterion_scores=[
-                                CriterionScore(criterion=r.categories[0].subcategories[0].criteria[0], points=8)
+                                CriterionScore(
+                                    criterion=r.categories[0]
+                                    .subcategories[0]
+                                    .criteria[0],
+                                    points=8,
+                                )
                             ],
                         )
                     ],
@@ -270,7 +277,7 @@ class TestRubricScore:
             ],
         )
         summary = rs.summary()
-        assert summary["rubric"] == "Test"
+        assert summary["rubrics"] == "Test"
         assert summary["total_points"] == 8
         assert summary["max_points"] == 10
         assert summary["weighted_score"] == 80.0

@@ -57,20 +57,20 @@ def rubric():
 @rubric.command()
 @click.argument("path", type=click.Path(exists=True), required=False)
 @click.option("--save", "-s", is_flag=True, help="Save to user rubrics directory")
-@click.option("--name", "-n", default="", help="Name for saved rubric")
+@click.option("--name", "-n", default="", help="Name for saved rubrics")
 def load(path, save, name):
-    """Load a rubric from a YAML file."""
+    """Load a rubrics from a YAML file."""
     from pathlib import Path
-    from goalt.rubric.manager import RubricManager
+    from goalt.rubrics.manager import RubricManager
 
     if not path:
-        path = click.prompt("Path to rubric YAML file", type=click.Path(exists=True))
+        path = click.prompt("Path to rubrics YAML file", type=click.Path(exists=True))
 
     manager = RubricManager()
 
     try:
         rubric = manager.load(Path(path))
-        click.secho(f"✓ Loaded rubric: {rubric.name}", fg="green")
+        click.secho(f"✓ Loaded rubrics: {rubric.name}", fg="green")
 
         if save:
             save_path = None
@@ -99,7 +99,7 @@ def load(path, save, name):
         click.secho(f"✗ Validation error: {e}", fg="red", err=True)
         raise click.Abort()
     except Exception as e:
-        click.secho(f"✗ Error loading rubric: {e}", fg="red", err=True)
+        click.secho(f"✗ Error loading rubrics: {e}", fg="red", err=True)
         raise click.Abort()
 
 
@@ -113,7 +113,7 @@ def load(path, save, name):
 )
 def list_rubrics(show_all, user_only, installed_only):
     """List available rubrics."""
-    from goalt.rubric.manager import RubricManager
+    from goalt.rubrics.manager import RubricManager
 
     manager = RubricManager()
 
@@ -162,9 +162,9 @@ def list_rubrics(show_all, user_only, installed_only):
 @rubric.command()
 @click.option("--output", "-o", type=click.Path(), help="Output file path")
 def template(output):
-    """Generate a rubric template YAML file."""
+    """Generate a rubrics template YAML file."""
     from pathlib import Path
-    from goalt.rubric import Rubric
+    from goalt.rubrics import Rubric
 
     template_content = Rubric.template()
 
@@ -180,9 +180,9 @@ def template(output):
 @rubric.command()
 @click.argument("file", type=click.Path(exists=True))
 def validate(file):
-    """Validate a rubric YAML file."""
+    """Validate a rubrics YAML file."""
     from pathlib import Path
-    from goalt.rubric.manager import RubricManager
+    from goalt.rubrics.manager import RubricManager
 
     manager = RubricManager()
     is_valid, errors = manager.validate_yaml(Path(file))
@@ -202,16 +202,16 @@ def validate(file):
 @click.option("--antigoal", help="Antigoal ID to score")
 @click.option("--interactive", "-i", is_flag=True, help="Interactive scoring mode")
 def score(rubric_name, goal, antigoal, interactive):
-    """Score a goal or antigoal against a rubric.
+    """Score a goal or antigoal against a rubrics.
 
     Currently supports creating an interactive scoring session.
     Full goal/antigoal integration coming soon.
     """
-    from goalt.rubric.manager import RubricManager
+    from goalt.rubrics.manager import RubricManager
 
     manager = RubricManager()
 
-    # Try to load the rubric
+    # Try to load the rubrics
     rubric = manager.get_user_rubric(rubric_name)
     if not rubric:
         click.secho(f"✗ Rubric not found: {rubric_name}", fg="red", err=True)
@@ -222,7 +222,7 @@ def score(rubric_name, goal, antigoal, interactive):
 
     if interactive:
         # Interactive scoring
-        from goalt.rubric.interactive import InteractiveScorer
+        from goalt.rubrics.interactive import InteractiveScorer
 
         scorer = InteractiveScorer(rubric)
         result = scorer.run()
@@ -232,7 +232,7 @@ def score(rubric_name, goal, antigoal, interactive):
         click.echo("=" * 50)
 
         summary = result.summary()
-        click.echo(f"Rubric: {summary['rubric']}")
+        click.echo(f"Rubric: {summary['rubrics']}")
         click.echo(f"Weighted Score: {summary['weighted_score']}%")
         click.echo(f"Total Points: {summary['total_points']}/{summary['max_points']}")
 
@@ -246,7 +246,7 @@ def score(rubric_name, goal, antigoal, interactive):
             click.echo(f"\nNotes: {summary['notes']}")
 
     else:
-        # Show rubric info
+        # Show rubrics info
         click.echo(f"Rubric: {rubric.name}")
         click.echo(f"Version: {rubric.version}")
         click.echo(f"Total possible points: {rubric.total_points()}")
@@ -261,12 +261,12 @@ def score(rubric_name, goal, antigoal, interactive):
 @click.argument("name")
 @click.option("--force", "-f", is_flag=True, help="Skip confirmation")
 def delete(name, force):
-    """Delete a user rubric."""
-    from goalt.rubric.manager import RubricManager
+    """Delete a user rubrics."""
+    from goalt.rubrics.manager import RubricManager
 
     manager = RubricManager()
 
-    # Check if rubric exists
+    # Check if rubrics exists
     path = manager.rubrics_dir / f"{name}.yaml"
     if not path.exists():
         click.secho(f"✗ Rubric not found: {name}", fg="red", err=True)
@@ -274,7 +274,7 @@ def delete(name, force):
 
     # Confirm unless force
     if not force:
-        if not click.confirm(f"Delete rubric '{name}'?"):
+        if not click.confirm(f"Delete rubrics '{name}'?"):
             raise click.Abort()
 
     path.unlink()

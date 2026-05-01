@@ -1,4 +1,4 @@
-"""Interactive rubric scorer."""
+"""Interactive rubrics scorer."""
 
 # @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@||
 """
@@ -24,7 +24,7 @@ import typer
 # ======================================Solutions Brewer Library Modules==============================================||
 from kahndor import kahndor
 from kahndor.logma import Logma
-from goalt.rubric.models import (
+from goalt.rubrics.models import (
     Rubric,
     RubricScore,
     CategoryScore,
@@ -50,7 +50,7 @@ class InteractiveScorer:
 
     def run(self) -> RubricScore:
         """Run the interactive scoring session."""
-        typer.echo(f"\nScoring with rubric: {self.rubric.name}")
+        typer.echo(f"\nScoring with rubrics: {self.rubric.name}")
         typer.echo("-" * 50)
 
         category_scores = []
