@@ -37,9 +37,9 @@ pxcfg = join(here, "../evaluation/_data_", ".yaml")
 class AntiGoalMeasurement(Measurement):
     """A measurement value for tracking goal progress."""
 
-    name: str
-    value: float
-    unit: str
+    name: str = None
+    value: float = None
+    unit: str = None
     timestamp: dt.datetime = field(default_factory=dt.datetime.now)
     metadata: dict = field(default_factory=dict)
 
@@ -51,9 +51,9 @@ class AntiGoalMeasurement(Measurement):
 class GoalMeasurement(Measurement):
     """A measurement value for tracking goal progress."""
 
-    name: str
-    value: float
-    unit: str
+    name: str = None
+    value: float = None
+    unit: str = None
     timestamp: dt.datetime = field(default_factory=dt.datetime.now)
     metadata: dict = field(default_factory=dict)
 

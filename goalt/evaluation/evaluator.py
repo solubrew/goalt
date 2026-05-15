@@ -26,8 +26,7 @@ from typing import Any
 # ======================================Solutions Brewer Library Modules==============================================||
 from kahndor import kahndor
 from kahndor.logma import Logma
-
-from goalt.goals.goals import Goal, GoalDefinition, GoalStatus, Measurement
+from goalt.utilities.schema import GoalEvaluation, EvaluationResult, Goal, RuleResult, TaskMetricType
 
 # ====================================================================================================================||
 here = join(dirname(__file__), "")  # ||
@@ -36,56 +35,6 @@ logma = Logma(__name__)
 
 # ====================================================================================================================||
 pxcfg = join(here, "_data_", ".yaml")
-
-
-class EvaluationResult(Enum):
-    """Result of goal evaluation."""
-
-    PASSED = "passed"
-    FAILED = "failed"
-    PENDING = "pending"
-    INCONCLUSIVE = "inconclusive"
-
-
-@dataclass
-class GoalEvaluation:
-    """Complete evaluation of a goal."""
-
-    goal_name: str
-    goal_status: GoalStatus
-    current_value: float | None
-    target_value: float
-    unit: str
-    progress_percent: float
-    rule_results: list[RuleResult]
-    overall_result: EvaluationResult
-    logic: str  # "and" or "or"
-    pass_if_no_measurements: bool
-    evaluated_at: datetime = field(default_factory=datetime.now)
-
-    @property
-    def passed_rules_count(self) -> int:
-        return sum(1 for r in self.rule_results if r.passed)
-
-    @property
-    def total_rules_count(self) -> int:
-        return len(self.rule_results)
-
-    def to_dict(self) -> dict:
-        return {
-            "goal_name": self.goal_name,
-            "goal_status": self.goal_status.value,
-            "current_value": self.current_value,
-            "target_value": self.target_value,
-            "unit": self.unit,
-            "progress_percent": round(self.progress_percent, 2),
-            "rules": [r.to_dict() for r in self.rule_results],
-            "overall_result": self.overall_result.value,
-            "logic": self.logic,
-            "pass_if_no_measurements": self.pass_if_no_measurements,
-            "passed_rules": f"{self.passed_rules_count}/{self.total_rules_count}",
-            "evaluated_at": self.evaluated_at.isoformat(),
-        }
 
 
 class GoalEvaluator:
@@ -102,6 +51,20 @@ class GoalEvaluator:
         self.logic = logic
         self.pass_if_no_measurements = pass_if_no_measurements
 
+    # def evaluate(self) -> GoalEvaluation:
+    #     """Evaluate the goal."""
+    #     evaluator = GoalEvaluator()
+    #
+    #     # If task is completed, mark goal as achieved first
+    #     if hasattr(self.task, "status"):
+    #         if self.task.status == TaskAXNStatus.COMPLETED:
+    #             self.goal.status = GoalStatus.ACHIEVED
+    #         elif self.task.status == TaskAXNStatus.FAILED:
+    #             self.goal.status = GoalStatus.FAILED
+    #         elif self.task.status == TaskAXNStatus.RUNNING:
+    #             self.goal.status = GoalStatus.ACTIVE
+    #
+    #     return evaluator.evaluate(self.goal)
     def evaluate(self, goal: Goal) -> GoalEvaluation:
         """
         Evaluate a single goal.
@@ -119,15 +82,10 @@ class GoalEvaluator:
         # Get evaluation settings from definition
         rules = definition.rules
         logic = getattr(definition, "evaluation_logic", None) or self.logic
-        pass_if_no = (
-            getattr(definition, "pass_if_no_measurements", None)
-            or self.pass_if_no_measurements
-        )
+        pass_if_no = getattr(definition, "pass_if_no_measurements", None) or self.pass_if_no_measurements
 
         # Evaluate rules
-        rule_results = self._evaluate_rules(
-            rules, current_value, progress, definition.target_value
-        )
+        rule_results = self._evaluate_rules(rules, current_value, progress, definition.target_value)
 
         # Determine overall result
         if not definition.measurements and pass_if_no:
@@ -135,17 +93,9 @@ class GoalEvaluator:
         elif not rule_results:
             overall = EvaluationResult.PENDING
         elif logic == "or":
-            overall = (
-                EvaluationResult.PASSED
-                if any(r.passed for r in rule_results)
-                else EvaluationResult.FAILED
-            )
+            overall = EvaluationResult.PASSED if any(r.passed for r in rule_results) else EvaluationResult.FAILED
         else:  # and
-            overall = (
-                EvaluationResult.PASSED
-                if all(r.passed for r in rule_results)
-                else EvaluationResult.FAILED
-            )
+            overall = EvaluationResult.PASSED if all(r.passed for r in rule_results) else EvaluationResult.FAILED
 
         return GoalEvaluation(
             goal_name=definition.name,
@@ -159,6 +109,26 @@ class GoalEvaluator:
             logic=logic,
             pass_if_no_measurements=pass_if_no,
         )
+
+    def get_report(self) -> dict:
+        """Get goal report."""
+        evaluator = GoalEvaluator()
+        evaluation = evaluator.evaluate(self.goal)
+
+        # Handle messages attribute (may not exist in all versions)
+        messages = []
+        if hasattr(evaluation, "messages"):
+            messages = [str(m) for m in evaluation.messages]
+        elif hasattr(evaluation, "details"):
+            messages = [str(d) for d in evaluation.details] if evaluation.details else []
+
+        return {
+            "goal_name": self.definition.name,
+            "overall_result": evaluation.overall_result.value,
+            "current_value": evaluation.current_value,
+            "progress_percent": evaluation.progress_percent,
+            "messages": messages,
+        }
 
     def _evaluate_rules(
         self,
@@ -182,26 +152,20 @@ class GoalEvaluator:
             elif rule_type == "maximum":
                 result = self._evaluate_maximum(rule, current_value)
             else:
-                result = RuleResult(
-                    rule=rule, passed=False, message=f"Unknown rule type: {rule_type}"
-                )
+                result = RuleResult(rule=rule, passed=False, message=f"Unknown rule type: {rule_type}")
 
             results.append(result)
 
         return results
 
-    def _evaluate_threshold(
-        self, rule: dict, current_value: float | None, progress: float
-    ) -> RuleResult:
+    def _evaluate_threshold(self, rule: dict, current_value: float | None, progress: float) -> RuleResult:
         """Evaluate a threshold rule."""
         condition = rule.get("condition", "gte")
         value = rule.get("value", 0)
         message = rule.get("message", f"Must satisfy threshold: {condition} {value}")
 
         if current_value is None:
-            return RuleResult(
-                rule=rule, passed=False, message="No measurements available"
-            )
+            return RuleResult(rule=rule, passed=False, message="No measurements available")
 
         if condition == "gte":
             passed = current_value >= value
@@ -245,9 +209,7 @@ class GoalEvaluator:
         message = rule.get("message", f"Minimum value: {value}")
 
         if current_value is None:
-            return RuleResult(
-                rule=rule, passed=False, message="No measurements available"
-            )
+            return RuleResult(rule=rule, passed=False, message="No measurements available")
 
         passed = current_value >= value
         return RuleResult(rule=rule, passed=passed, message=message)
@@ -258,9 +220,7 @@ class GoalEvaluator:
         message = rule.get("message", f"Maximum value: {value}")
 
         if current_value is None:
-            return RuleResult(
-                rule=rule, passed=False, message="No measurements available"
-            )
+            return RuleResult(rule=rule, passed=False, message="No measurements available")
 
         passed = current_value <= value
         return RuleResult(rule=rule, passed=passed, message=message)

@@ -21,8 +21,8 @@ import datetime as dt
 # ======================================Solutions Brewer Library Modules==============================================||
 from kahndor import kahndor
 from kahndor.logma import Logma
-from goalt.goals.goals import AntiGoal, Goal, ProcessBoundary
-from goalt.rubrics.models import Rubric, ProcessRubric
+from goalt.utilities.schema import AntiGoal, Goal, ProcessBoundary
+from goalt.rubrics.models import Rubric
 
 # ====================================================================================================================||
 here = join(dirname(__file__), "")  # ||
