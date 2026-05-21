@@ -36,6 +36,91 @@ logma = Logma(__name__)
 pxcfg = join(here, "_data_", ".yaml")
 
 
+class InteractiveScorer:
+    """Interactive scorer for rubrics."""
+
+    def __init__(self, rubric: Rubric):
+        self.rubric = rubric
+        self.criterion_scores: list[CriterionScore] = []
+
+    def run(self) -> RubricScore:
+        """Run the interactive scoring session."""
+        typer.echo(f"\nScoring with rubrics: {self.rubric.name}")
+        typer.echo("-" * 50)
+
+        category_scores = []
+
+        for category in self.rubric.categories:
+            typer.echo(f"\n[{category.name}] (weight: {category.weight * 100}%)")
+            subcategory_scores = []
+
+            for subcategory in category.subcategories:
+                typer.echo(f"\n  {subcategory.name}")
+                sub_criterion_scores = []
+
+                for criterion in subcategory.criteria:
+                    score = self._prompt_criterion(criterion, subcategory)
+                    sub_criterion_scores.append(score)
+                    self.criterion_scores.append(score)
+
+                subcategory_score = SubCategoryScore(
+                    subcategory=subcategory,
+                    criterion_scores=sub_criterion_scores,
+                )
+                subcategory_scores.append(subcategory_score)
+
+                typer.echo(f"  Subtotal: {subcategory_score.total_points}/{subcategory_score.max_points}")
+
+            category_score = CategoryScore(
+                category=category,
+                subcategory_scores=subcategory_scores,
+            )
+            category_scores.append(category_score)
+
+            typer.echo(f"\n{category.name} Score: {category_score.percentage:.1f}%")
+
+        # Get overall notes
+        typer.echo("\n" + "-" * 50)
+        notes = typer.prompt("Overall notes (optional, press Enter to skip)", default="")
+
+        return RubricScore(
+            rubric=self.rubric,
+            category_scores=category_scores,
+            notes=notes,
+        )
+
+    def _prompt_criterion(self, criterion, subcategory) -> CriterionScore:
+        """Prompt for a single criterion score."""
+        typer.echo(f"\n    {criterion.name}")
+        if criterion.description:
+            typer.echo(f"    {criterion.description}")
+        typer.echo(f"    Max points: {criterion.max_points}")
+
+        while True:
+            response = typer.prompt(
+                f"    Points (0-{criterion.max_points})",
+                default="0",
+            )
+            try:
+                points = float(response)
+                if 0 <= points <= criterion.max_points:
+                    break
+                typer.secho(
+                    f"    Please enter a value between 0 and {criterion.max_points}",
+                    fg=typer.colors.YELLOW,
+                )
+            except ValueError:
+                typer.secho("    Please enter a number", fg=typer.colors.YELLOW)
+
+        notes = typer.prompt("    Notes (optional)", default="")
+
+        return CriterionScore(
+            criterion=criterion,
+            points=points,
+            notes=notes,
+        )
+
+
 @dataclass
 class Criterion:
     """A single evaluation criterion within a subcategory."""
@@ -105,9 +190,7 @@ class Category:
         return cls(
             name=data["name"],
             weight=data["weight"],
-            subcategories=[
-                SubCategory.from_dict(s) for s in data.get("subcategories", [])
-            ],
+            subcategories=[SubCategory.from_dict(s) for s in data.get("subcategories", [])],
         )
 
     def total_points(self) -> float:
@@ -141,9 +224,7 @@ class Rubric:
             name=rubric_data["name"],
             version=rubric_data.get("version", "1.0"),
             description=rubric_data.get("description", ""),
-            categories=[
-                Category.from_dict(c) for c in rubric_data.get("categories", [])
-            ],
+            categories=[Category.from_dict(c) for c in rubric_data.get("categories", [])],
         )
 
     @classmethod
@@ -189,13 +270,9 @@ class Rubric:
                     errors.append(f"SubCategory {j} in '{cat.name}' is missing a name")
                 for k, crit in enumerate(sub.criteria):
                     if not crit.name:
-                        errors.append(
-                            f"Criterion {k} in '{cat.name}/{sub.name}' is missing a name"
-                        )
+                        errors.append(f"Criterion {k} in '{cat.name}/{sub.name}' is missing a name")
                     if crit.max_points < 0:
-                        errors.append(
-                            f"Criterion '{crit.name}' has negative max_points"
-                        )
+                        errors.append(f"Criterion '{crit.name}' has negative max_points")
 
         return errors
 
