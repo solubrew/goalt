@@ -124,12 +124,10 @@ class Rubric:
 
     def to_dict(self) -> dict:
         return {
-            "rubrics": {
-                "name": self.name,
-                "version": self.version,
-                "description": self.description,
-                "categories": [c.to_dict() for c in self.categories],
-            }
+            "name": self.name,
+            "version": self.version,
+            "description": self.description,
+            "categories": [c.to_dict() for c in self.categories],
         }
 
     @classmethod
