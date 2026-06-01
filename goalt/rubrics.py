@@ -430,6 +430,42 @@ class InteractiveScorer:
         )
 
 
+@dataclass
+class GoalRubric(Rubric):
+    """Rubric for evaluating user goals based on predefined criteria."""
+
+    level: str = None
+    complexity: float = 0.0
+    status: str = None
+    overall_score: float = 0.0
+    score_weights: dict = field(default_factory=dict)
+
+    def calculate_overall_score(self):
+        """Calculate the overall score."""
+        weight = sum(y for x, y in self.score_weights)
+        self.overall_score = (
+            self.completeness * self.score_weights["completeness"] / weight
+            + self.coherence * self.score_weights["coherence"] / weight
+            + self.clarity * self.score_weights["clarity"] / weight
+            + self.conciseness * self.score_weights["conciseness"] / weight
+            + self.creativity * self.score_weights["creativity"] / weight
+            + self.fluency * self.score_weights["fluency"] / weight
+        )
+
+    def parse_response(self):
+        """Parse the response model."""
+        self.completeness = self.response.completeness
+        self.coherence = self.response.coherence
+        self.clarity = self.response.clarity
+        self.conciseness = self.response.conciseness
+        self.creativity = self.response.creativity
+        self.diversity = self.response.diversity
+        self.fluency = self.response.fluency
+        self.grammar = self.response.grammar
+        self.length = self.response.length
+        self.relevance = self.response.relevance
+
+
 # ====================================================================================================================||
 
 # @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@||
